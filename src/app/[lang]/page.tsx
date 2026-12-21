@@ -6,17 +6,21 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { container } from "@/components/chrome";
+import { GuideLinks } from "@/components/guide-links";
 import { HeroArt } from "@/components/hero-art";
+import { JsonLd } from "@/components/json-ld";
 import { OfferTile } from "@/components/product-card";
 import { PriceNote } from "@/components/product-list";
 import { SearchBar } from "@/components/search-bar";
 import { Typewriter } from "@/components/typewriter";
 import { defaultMarket } from "@/config/markets";
 import { siteUrl } from "@/config/site";
+import { guidePath, guides } from "@/content/guides";
 import { categories, ui } from "@/i18n";
 import { href, type Lang } from "@/i18n/config";
 import { pageLinks, readLang } from "@/lib/page";
 import { findDeals } from "@/server/engine/search";
+import { marketplaceConfigured } from "@/server/marketplaces";
 import { getSettings } from "@/server/settings";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
@@ -34,16 +38,16 @@ const shortcuts: { category: (typeof categories)[number] | null; Icon: LucideIco
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const lang = await readLang(params);
   const { hero, categories: names, advantages } = ui[lang];
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "FYNDO",
-    url: new URL(href(lang, "home"), siteUrl).href,
-    inLanguage: lang,
-  };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <JsonLd
+        data={{
+          "@graph": [
+            { "@type": "WebSite", name: "FYNDO", url: new URL(href(lang, "home"), siteUrl).href, inLanguage: lang },
+            { "@type": "Organization", name: "FYNDO", url: siteUrl.href, logo: new URL("/apple-icon", siteUrl).href },
+          ],
+        }}
+      />
       <div className="-mt-20 bg-linear-to-b from-[#e6eaff] via-[#eaf1ff] to-paper pt-20">
         <div className={`${container} pt-4 sm:pt-10`}>
           <div className="grid grid-cols-[minmax(0,1fr)_7.5rem] items-center gap-x-3 sm:grid-cols-[minmax(0,1fr)_16rem] lg:grid-cols-[minmax(0,1fr)_20rem]">
@@ -114,6 +118,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Suspense fallback={null}>
           <Deals lang={lang} />
         </Suspense>
+
+        {guides[lang].length > 0 && (
+          <section>
+            <div className="mb-4 flex items-baseline justify-between gap-4">
+              <h2 className="text-2xl font-bold tracking-tight">{ui[lang].guides.title}</h2>
+              <Link href={guidePath(lang)} className="link inline-flex items-center gap-1 py-2">
+                {ui[lang].deals.seeAll} <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </div>
+            <GuideLinks lang={lang} items={guides[lang].slice(0, 4)} />
+          </section>
+        )}
       </div>
     </>
   );
@@ -121,6 +137,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
 /** Appears only when there are verified offers to show. */
 async function Deals({ lang }: { lang: Lang }) {
+  // Checked first: without a catalogue the page stays static and is served from the cache.
+  if (!marketplaceConfigured(defaultMarket)) return null;
   await connection();
   const copy = ui[lang].deals;
   const settings = await getSettings(defaultMarket);

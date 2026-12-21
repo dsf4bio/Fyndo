@@ -9,12 +9,19 @@ import { categories, ui } from "@/i18n";
 import { href, type Lang } from "@/i18n/config";
 import { pageLinks, readLang } from "@/lib/page";
 import { findDeals } from "@/server/engine/search";
+import { marketplaceConfigured } from "@/server/marketplaces";
 import { getSettings } from "@/server/settings";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/offerte">): Promise<Metadata> {
   const lang = await readLang(params);
   const { title, description } = ui[lang].deals;
-  return { title, description, alternates: pageLinks(lang, "deals") };
+  return {
+    title,
+    description,
+    alternates: pageLinks(lang, "deals"),
+    // Nothing to index until the catalogue is connected.
+    ...(!marketplaceConfigured(defaultMarket) && { robots: { index: false } }),
+  };
 }
 
 export default async function DealsPage({ params, searchParams }: PageProps<"/[lang]/offerte">) {

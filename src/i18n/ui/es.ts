@@ -3,11 +3,11 @@ import type { Ui } from "./it";
 export const es: Ui = {
   locale: "es-ES",
   meta: {
-    title: "FYNDO: describe lo que buscas y encuentra la mejor oferta",
-    description: "Describe el producto que necesitas. FYNDO compara precios y descuentos y te muestra las ofertas más adecuadas.",
+    title: "FYNDO: encuentra ofertas online describiendo lo que buscas",
+    description: "Escribe lo que necesitas, también tu presupuesto. FYNDO compara precios y descuentos en Amazon y te propone pocas ofertas, con el motivo de cada una.",
   },
   tagline: "Encuentra lo que quieres. Paga menos.",
-  nav: { label: "Principal", home: "Inicio", search: "Buscar", searchLong: "Buscar productos", deals: "Ofertas", how: "Cómo funciona", info: "Info", language: "Idioma" },
+  nav: { label: "Principal", home: "Inicio", search: "Buscar", searchLong: "Buscar productos", deals: "Ofertas", how: "Cómo funciona", guides: "Guías", info: "Info", language: "Idioma" },
   skip: "Ir al contenido",
   footer: {
     associate: "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.",
@@ -49,6 +49,15 @@ export const es: Ui = {
     offTitle: "Las ofertas no están disponibles",
     offText: "No podemos leer precios actualizados, así que no mostramos nada.",
     search: "Buscar un producto",
+  },
+  guides: {
+    title: "Guías de compra",
+    description: "Guías prácticas para elegir bien y reconocer los descuentos reales.",
+    lead: "Qué mirar antes de comprar.",
+    updated: "Actualizada el",
+    source: "Fuente",
+    searchNow: "Busca el producto adecuado para ti",
+    others: "Más guías",
   },
   filters: {
     title: "Filtros",

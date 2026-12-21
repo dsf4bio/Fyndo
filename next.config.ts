@@ -37,7 +37,10 @@ export default {
   },
   // One address per page: the folder names are not public.
   async redirects() {
-    return addresses.map(({ address, folder }) => ({ source: folder, destination: address, permanent: true }));
+    return [
+      ...addresses.map(({ address, folder }) => ({ source: folder, destination: address, permanent: true })),
+      { source: `/${defaultLang}/guide/:slug*`, destination: "/guide/:slug*", permanent: true },
+    ];
   },
   async headers() {
     return [

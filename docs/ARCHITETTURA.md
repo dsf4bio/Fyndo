@@ -72,6 +72,13 @@ Le modifiche valgono entro un minuto. Un valore non valido viene ignorato e segn
 
 Italiano senza prefisso, inglese su `/en`, spagnolo su `/es`, con indirizzi tradotti e collegati tra loro per i motori di ricerca. La lingua non viene mai cambiata in automatico. L'AI riceve la richiesta in qualsiasi lingua ma produce parole di ricerca in italiano, perché il catalogo è Amazon.it. I nomi dei prodotti restano quindi in italiano.
 
+## SEO
+
+- Ogni pagina ha titolo, descrizione, canonical e collegamenti tra lingue. Le ricerche (`/cerca`) non vengono indicizzate.
+- La pagina offerte ha `noindex` ed è fuori dalla sitemap finché il catalogo non è collegato.
+- Dati strutturati: `WebSite`, `Organization`, `BreadcrumbList`, `Article`. Niente `Product`, perché prezzi e valutazioni appartengono ad Amazon.
+- Le guide stanno in `src/content`. Una lingua senza guide non mostra il collegamento.
+
 ## 7. Criticità
 
 | Tema | Stato | Effetto |

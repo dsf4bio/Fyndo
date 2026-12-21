@@ -25,6 +25,7 @@ export const es: PagesCopy = {
   },
   affiliation: {
     title: "Programa de afiliación",
+    description: "Cómo gana dinero FYNDO con los enlaces a Amazon, por qué tu precio no cambia y por qué las comisiones no influyen en los resultados.",
     body: (
       <>
         <p className="text-lg font-medium">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
@@ -41,6 +42,7 @@ export const es: PagesCopy = {
   },
   privacy: {
     title: "Política de privacidad",
+    description: "Qué datos trata FYNDO cuando buscas un producto, durante cuánto tiempo, quién los recibe y cómo ejercer tus derechos.",
     body: (
       <>
         <p className="text-lg">FYNDO no exige una cuenta ni crea perfiles de los visitantes.</p>
@@ -69,6 +71,7 @@ export const es: PagesCopy = {
   },
   cookie: {
     title: "Política de cookies",
+    description: "FYNDO no instala cookies ni usa herramientas de seguimiento. Qué ocurre cuando abres un enlace a Amazon.",
     body: (
       <>
         <p className="text-lg">FYNDO no instala cookies ni usa herramientas de seguimiento.</p>
@@ -80,6 +83,7 @@ export const es: PagesCopy = {
   },
   terms: {
     title: "Condiciones de uso",
+    description: "Las condiciones para usar FYNDO: qué hace el servicio, qué precios se aplican y qué usos no están permitidos.",
     body: (
       <>
         {italianPrevails}

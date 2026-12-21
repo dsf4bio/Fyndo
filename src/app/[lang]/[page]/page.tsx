@@ -21,7 +21,7 @@ async function read(params: PageProps<"/[lang]/[page]">["params"]) {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/[page]">): Promise<Metadata> {
   const { lang, route, copy } = await read(params);
-  return { title: copy.title, ...(copy.description && { description: copy.description }), alternates: pageLinks(lang, route) };
+  return { title: copy.title, description: copy.description, alternates: pageLinks(lang, route) };
 }
 
 export default async function InfoPage({ params }: PageProps<"/[lang]/[page]">) {

@@ -3,11 +3,11 @@ import type { Ui } from "./it";
 export const en: Ui = {
   locale: "en-IE",
   meta: {
-    title: "FYNDO: describe what you need, find the best deal",
-    description: "Describe the product you need. FYNDO compares prices and discounts and shows you the deals that suit you best.",
+    title: "FYNDO: find online deals by describing what you need",
+    description: "Write what you need, budget included. FYNDO compares prices and discounts on Amazon and suggests a few deals, with the reason for each choice.",
   },
   tagline: "Find what you want. Pay less.",
-  nav: { label: "Main", home: "Home", search: "Search", searchLong: "Search products", deals: "Deals", how: "How it works", info: "Info", language: "Language" },
+  nav: { label: "Main", home: "Home", search: "Search", searchLong: "Search products", deals: "Deals", how: "How it works", guides: "Guides", info: "Info", language: "Language" },
   skip: "Skip to content",
   footer: {
     associate: "As an Amazon Associate I earn from qualifying purchases.",
@@ -49,6 +49,15 @@ export const en: Ui = {
     offTitle: "Deals are not available",
     offText: "We cannot read up-to-date prices, so we show nothing.",
     search: "Search for a product",
+  },
+  guides: {
+    title: "Buying guides",
+    description: "Practical guides to help you choose well and recognise real discounts.",
+    lead: "What to check before you buy.",
+    updated: "Updated on",
+    source: "Source",
+    searchNow: "Find the right product for you",
+    others: "More guides",
   },
   filters: {
     title: "Filters",

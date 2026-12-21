@@ -1,11 +1,11 @@
 export const it = {
   locale: "it-IT",
   meta: {
-    title: "FYNDO: descrivi cosa cerchi, trova l'offerta migliore",
-    description: "Descrivi il prodotto che ti serve. FYNDO confronta prezzi e sconti e ti mostra le offerte più adatte.",
+    title: "FYNDO: trova offerte online descrivendo cosa cerchi",
+    description: "Scrivi cosa ti serve, anche con il budget. FYNDO confronta prezzi e sconti su Amazon e ti propone poche offerte, con il motivo di ogni scelta.",
   },
   tagline: "Trova quello che vuoi. Paga meno.",
-  nav: { label: "Principale", home: "Home", search: "Cerca", searchLong: "Cerca prodotti", deals: "Offerte", how: "Come funziona", info: "Info", language: "Lingua" },
+  nav: { label: "Principale", home: "Home", search: "Cerca", searchLong: "Cerca prodotti", deals: "Offerte", how: "Come funziona", guides: "Guide", info: "Info", language: "Lingua" },
   skip: "Vai al contenuto",
   footer: {
     associate: "In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.",
@@ -48,6 +48,15 @@ export const it = {
     offTitle: "Le offerte non sono disponibili",
     offText: "Non riusciamo a leggere prezzi aggiornati, quindi non mostriamo nulla.",
     search: "Cerca un prodotto",
+  },
+  guides: {
+    title: "Guide all'acquisto",
+    description: "Guide pratiche per scegliere bene e riconoscere gli sconti veri: aspirapolvere, cuffie, portatili e prezzi online.",
+    lead: "Cosa guardare prima di comprare, spiegato senza tecnicismi inutili.",
+    updated: "Aggiornata il",
+    source: "Fonte",
+    searchNow: "Cerca il prodotto giusto per te",
+    others: "Altre guide",
   },
   filters: {
     title: "Filtri",
