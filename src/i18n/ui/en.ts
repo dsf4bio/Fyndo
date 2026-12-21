@@ -21,7 +21,7 @@ export const en: Ui = {
   searchBar: { label: "What are you looking for?", placeholder: "Cordless vacuum cleaner for pet hair", button: "Find my deal" },
   hero: {
     title: "Find what you want.",
-    phrases: ["Pay less.", "Flash deals.", "Low prices.", "Big savings."],
+    phrases: ["Pay less.", "Flash deals.", "Low prices.", "Real savings."],
     subtitle: "Describe what you are looking for. We find the best deals.",
     examplesLabel: "Example searches",
     examples: ["Laptop for coding, at least 16 GB of RAM", "Robot mop, up to 400 euros", "Bluetooth headphones with noise cancelling"],

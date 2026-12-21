@@ -19,8 +19,8 @@ export const it = {
   searchBar: { label: "Cosa cerchi?", placeholder: "Aspirapolvere senza fili per animali", button: "Trova l'offerta" },
   hero: {
     title: "Trova quello che vuoi.",
-    /** Typed one after the other. Keep them short: each must fit on one line of a phone. */
-    phrases: ["Paga meno.", "Offerte lampo.", "Prezzi bassi.", "Super sconti."],
+    /** Shown one after the other. Keep them short: each must fit on one line of a phone. */
+    phrases: ["Paga meno.", "Offerte lampo.", "Prezzi bassi.", "Sconti veri."],
     subtitle: "Descrivi quello che cerchi. Noi troviamo le occasioni migliori.",
     examplesLabel: "Esempi di ricerca",
     examples: ["Portatile per programmare, almeno 16 GB di RAM", "Robot lavapavimenti, massimo 400 euro", "Cuffie Bluetooth con cancellazione del rumore"],

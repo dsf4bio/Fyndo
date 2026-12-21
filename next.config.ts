@@ -39,7 +39,8 @@ export default {
   async redirects() {
     return [
       ...addresses.map(({ address, folder }) => ({ source: folder, destination: address, permanent: true })),
-      { source: `/${defaultLang}/guide/:slug*`, destination: "/guide/:slug*", permanent: true },
+      { source: `/${defaultLang}/guide`, destination: "/guide", permanent: true },
+      { source: `/${defaultLang}/guide/:slug`, destination: "/guide/:slug", permanent: true },
     ];
   },
   async headers() {

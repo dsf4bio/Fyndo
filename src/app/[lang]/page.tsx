@@ -11,8 +11,8 @@ import { HeroArt } from "@/components/hero-art";
 import { JsonLd } from "@/components/json-ld";
 import { OfferTile } from "@/components/product-card";
 import { PriceNote } from "@/components/product-list";
+import { RotatingPhrase } from "@/components/rotating-phrase";
 import { SearchBar } from "@/components/search-bar";
-import { Typewriter } from "@/components/typewriter";
 import { defaultMarket } from "@/config/markets";
 import { siteUrl } from "@/config/site";
 import { guidePath, guides } from "@/content/guides";
@@ -53,7 +53,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <div className="grid grid-cols-[minmax(0,1fr)_7.5rem] items-center gap-x-3 sm:grid-cols-[minmax(0,1fr)_16rem] lg:grid-cols-[minmax(0,1fr)_20rem]">
             <div>
               <h1 className="text-[1.8rem] leading-[1.1] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-                {hero.title} <Typewriter phrases={hero.phrases} />
+                {hero.title} <RotatingPhrase phrases={hero.phrases} />
               </h1>
               <p className="mt-3 max-w-md text-mute sm:mt-5 sm:text-xl">
                 {hero.subtitle}

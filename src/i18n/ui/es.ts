@@ -21,7 +21,7 @@ export const es: Ui = {
   searchBar: { label: "¿Qué buscas?", placeholder: "Aspiradora sin cable para mascotas", button: "Buscar oferta" },
   hero: {
     title: "Encuentra lo que quieres.",
-    phrases: ["Paga menos.", "Ofertas flash.", "Precios bajos.", "Chollos."],
+    phrases: ["Paga menos.", "Ofertas flash.", "Precios bajos.", "Ahorro real."],
     subtitle: "Describe lo que buscas. Nosotros encontramos las mejores ofertas.",
     examplesLabel: "Ejemplos de búsqueda",
     examples: ["Portátil para programar, mínimo 16 GB de RAM", "Robot friegasuelos, máximo 400 euros", "Auriculares Bluetooth con cancelación de ruido"],
