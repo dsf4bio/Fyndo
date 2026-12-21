@@ -60,7 +60,7 @@ export async function withinLimit(key: string, limit: number, windowSeconds: num
 }
 
 export async function trackCall(call: {
-  service: "amazon" | "openai";
+  service: "amazon" | "anthropic";
   operation: string;
   market: string;
   status: string;

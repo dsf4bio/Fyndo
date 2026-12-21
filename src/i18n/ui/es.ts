@@ -73,8 +73,9 @@ export const es: Ui = {
     title: "Resultados",
     titleFor: (query) => `Resultados de ${query}`,
     prompt: "¿Qué estás buscando?",
-    asked: "Has pedido:",
-    count: (count) => (count === 1 ? "1 producto seleccionado" : `${count} productos seleccionados`),
+    heading: (category, count) =>
+      count === 1 ? "Esta es la oferta más conveniente ahora en Amazon" : `Aquí tienes ${category || "las ofertas"} con mejor precio ahora en Amazon`,
+    live: "Clasificación actualizada a las",
     sort: "Ordenar por",
     recommended: "Recomendados",
     discount: "Mayor descuento",
@@ -87,13 +88,6 @@ export const es: Ui = {
     retry: "Reintentar",
     nothingTitle: "No hemos encontrado una oferta que recomendarte",
     nothingText: "Prueba a subir el precio máximo, quitar una característica o usar otras palabras.",
-  },
-  understood: {
-    between: (min, max) => `de ${min} a ${max}`,
-    upTo: (max) => `hasta ${max}`,
-    from: (min) => `desde ${min}`,
-    preferred: (label) => `mejor si: ${label}`,
-    excluded: (label) => `excluido: ${label}`,
   },
   product: {
     firstChoice: "Primera opción",

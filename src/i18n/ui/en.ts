@@ -73,8 +73,9 @@ export const en: Ui = {
     title: "Results",
     titleFor: (query) => `Results for ${query}`,
     prompt: "What are you looking for?",
-    asked: "You asked for:",
-    count: (count) => (count === 1 ? "1 product selected" : `${count} products selected`),
+    heading: (category, count) =>
+      count === 1 ? "Here is the best-value deal on Amazon right now" : `Here are the best-value ${category || "deals"} on Amazon right now`,
+    live: "Ranking updated at",
     sort: "Sort by",
     recommended: "Recommended",
     discount: "Biggest discount",
@@ -87,13 +88,6 @@ export const en: Ui = {
     retry: "Try again",
     nothingTitle: "We found no deal worth recommending",
     nothingText: "Try a higher maximum price, remove a feature or use different words.",
-  },
-  understood: {
-    between: (min, max) => `${min} to ${max}`,
-    upTo: (max) => `up to ${max}`,
-    from: (min) => `from ${min}`,
-    preferred: (label) => `ideally: ${label}`,
-    excluded: (label) => `not: ${label}`,
   },
   product: {
     firstChoice: "Top pick",

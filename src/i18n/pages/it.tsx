@@ -54,7 +54,7 @@ export const it: PagesCopy = {
         <p>Trattiamo il testo della ricerca per fornire il servizio che chiedi (art. 6.1.b GDPR). Trattiamo gli altri dati per il legittimo interesse alla sicurezza e al funzionamento del sito (art. 6.1.f GDPR).</p>
         <h2>Chi riceve i dati</h2>
         <ul>
-          <li><strong>OpenAI</strong> riceve il testo della ricerca per interpretarlo.</li>
+          <li><strong>Anthropic</strong>, il fornitore dell&apos;intelligenza artificiale Claude, riceve il testo della ricerca per interpretarlo per nostro conto.</li>
           <li><strong>Amazon</strong> riceve dal nostro server i criteri di ricerca. Le immagini dei prodotti si caricano dai server di Amazon, che quindi riceve il tuo indirizzo IP. Quando apri un link si applica l&apos;informativa di Amazon.</li>
           <li>I fornitori di <strong>hosting, database e controllo degli errori</strong> trattano i dati per nostro conto.</li>
         </ul>

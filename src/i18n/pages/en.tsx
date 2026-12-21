@@ -59,7 +59,7 @@ export const en: PagesCopy = {
         <p>We process the search text to provide the service you request (Art. 6(1)(b) GDPR). We process the other data for our legitimate interest in the security and operation of the site (Art. 6(1)(f) GDPR).</p>
         <h2>Who receives the data</h2>
         <ul>
-          <li><strong>OpenAI</strong> receives the search text to interpret it.</li>
+          <li><strong>Anthropic</strong>, the provider of the Claude AI, receives the search text to interpret it on our behalf.</li>
           <li><strong>Amazon</strong> receives the search criteria from our server. Product images load from Amazon&apos;s servers, so Amazon receives your IP address. When you open a link, Amazon&apos;s privacy notice applies.</li>
           <li>Our <strong>hosting, database and error monitoring</strong> providers process data on our behalf.</li>
         </ul>

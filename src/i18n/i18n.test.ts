@@ -9,6 +9,11 @@ describe("languages", () => {
     expect([href("it", "home"), href("en", "home"), href("it", "search"), href("es", "search")]).toEqual(["/", "/en", "/cerca", "/es/buscar"]);
   });
 
+  it("introduces the results, even when the AI names no category", () => {
+    expect(ui.it.results.heading("gli aspirapolvere", 5)).toBe("Ecco gli aspirapolvere più convenienti attualmente su Amazon");
+    expect(ui.it.results.heading("", 5)).toBe("Ecco le offerte più convenienti attualmente su Amazon");
+  });
+
   it("has four short phrases for the animated title", () => {
     for (const lang of langs) {
       expect(ui[lang].hero.phrases).toHaveLength(4);

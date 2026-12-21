@@ -59,7 +59,7 @@ export const es: PagesCopy = {
         <p>Tratamos el texto de la búsqueda para prestar el servicio que pides (art. 6.1.b RGPD). Tratamos los demás datos por el interés legítimo en la seguridad y el funcionamiento del sitio (art. 6.1.f RGPD).</p>
         <h2>Quién recibe los datos</h2>
         <ul>
-          <li><strong>OpenAI</strong> recibe el texto de la búsqueda para interpretarlo.</li>
+          <li><strong>Anthropic</strong>, el proveedor de la inteligencia artificial Claude, recibe el texto de la búsqueda para interpretarlo por nuestra cuenta.</li>
           <li><strong>Amazon</strong> recibe de nuestro servidor los criterios de búsqueda. Las imágenes de los productos se cargan desde los servidores de Amazon, que por tanto recibe tu dirección IP. Cuando abres un enlace se aplica la política de Amazon.</li>
           <li>Los proveedores de <strong>alojamiento, base de datos y control de errores</strong> tratan los datos por nuestra cuenta.</li>
         </ul>

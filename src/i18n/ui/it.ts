@@ -72,8 +72,9 @@ export const it = {
     title: "Risultati",
     titleFor: (query: string) => `Risultati per ${query}`,
     prompt: "Cosa stai cercando?",
-    asked: "Hai chiesto:",
-    count: (count: number) => (count === 1 ? "1 prodotto selezionato" : `${count} prodotti selezionati`),
+    heading: (category: string, count: number) =>
+      count === 1 ? "Ecco l'offerta più conveniente attualmente su Amazon" : `Ecco ${category || "le offerte"} più convenienti attualmente su Amazon`,
+    live: "Classifica aggiornata alle",
     sort: "Ordina per",
     recommended: "Consigliati",
     discount: "Sconto maggiore",
@@ -86,13 +87,6 @@ export const it = {
     retry: "Riprova",
     nothingTitle: "Non abbiamo trovato un'offerta da consigliarti",
     nothingText: "Prova ad alzare il prezzo massimo, a togliere una caratteristica o a usare parole diverse.",
-  },
-  understood: {
-    between: (min: string, max: string) => `da ${min} a ${max}`,
-    upTo: (max: string) => `fino a ${max}`,
-    from: (min: string) => `da ${min}`,
-    preferred: (label: string) => `meglio se: ${label}`,
-    excluded: (label: string) => `escluso: ${label}`,
   },
   product: {
     firstChoice: "Prima scelta",

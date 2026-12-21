@@ -1,5 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
+import Anthropic from "@anthropic-ai/sdk";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { markets, type EngineSettings, type MarketCode } from "@/config/markets";
 import type { Lang } from "@/i18n/config";
@@ -48,6 +50,7 @@ Regole:
 - status "ok": la richiesta basta per cercare. È il caso normale, anche quando è breve.
 - status "clarify": solo se la richiesta può indicare prodotti di tipo diverso e la ricerca sarebbe inutile (es. "un regalo", "una macchina"). Scrivi una domanda breve e da 2 a 4 opzioni.
 - status "unsupported": non riguarda l'acquisto di un prodotto fisico, oppure riguarda armi, droghe, contenuti per adulti o merce illegale.
+- category: il tipo di prodotto al plurale, minuscolo, con l'articolo determinativo in italiano e spagnolo e senza articolo in inglese: "gli aspirapolvere senza fili", "las aspiradoras sin cable", "cordless vacuum cleaners". Niente prezzi e niente preferenze.
 - keywords: da 2 a 6 parole per il motore di ricerca del negozio: tipo di prodotto e caratteristiche più distintive. Niente prezzi, niente frasi.
 - productTerms: nomi del tipo di prodotto che compaiono nel titolo, con singolare, plurale e sinonimi (es. "aspirapolvere", "scopa elettrica").
 - accessoryTerms: parole che nel titolo rivelano un ricambio o accessorio invece del prodotto (es. "filtro per", "ricambio", "custodia per"). Vuoto se l'utente cerca proprio un accessorio.
@@ -59,19 +62,16 @@ Regole:
 - Lingue: keywords, productTerms, accessoryTerms e terms sono sempre in italiano, la lingua del negozio, anche se la richiesta è in un'altra lingua. Aggiungi tra i terms le forme inglesi quando le schede italiane le usano (es. "wireless"). category, label, question e options sono nella lingua dell'interfaccia indicata.
 Se status non è "ok", compila comunque gli altri campi con valori vuoti e searchIndex "All".`;
 
-const responseSchema = z.object({
-  status: z.string(),
-  output: z.array(
-    z.object({
-      type: z.string(),
-      content: z.array(z.object({ type: z.string(), text: z.string().optional() })).optional(),
-    }),
-  ),
-});
+const model = "claude-haiku-5-5";
+
+/** What we answer when the model declines a request on safety grounds. */
+const declined: Intent = {
+  status: "unsupported", clarification: null, category: "", searchIndex: "All", keywords: "", productTerms: [], accessoryTerms: [],
+  brand: null, minPrice: null, maxPrice: null, use: null, mustHave: [], niceToHave: [], exclude: [],
+};
 
 /** Reads the visitor's words. This is the only place where AI is used, and it never sees product data. */
 export async function interpret(query: string, lang: Lang, market: MarketCode, settings: EngineSettings): Promise<Intent> {
-  const model = process.env.OPENAI_MODEL || "gpt-6-luna";
   const schema = intentSchema(markets[market].amazon.searchIndexes);
   const normalized = query.trim().toLowerCase().replace(/\s+/g, " ");
   const fingerprint = createHash("sha256").update(`${model}\n${instructions}\n${lang}\n${normalized}`).digest("hex");
@@ -80,64 +80,53 @@ export async function interpret(query: string, lang: Lang, market: MarketCode, s
   const cached = schema.safeParse(await getCached(cacheKey));
   if (cached.success) return cached.data;
 
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) throw new ServiceError("not_configured", "OPENAI_API_KEY is missing");
-  if (!(await withinLimit("openai:day", settings.limits.aiPerDay, 86_400))) {
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) throw new ServiceError("not_configured", "ANTHROPIC_API_KEY is missing");
+  if (!(await withinLimit("anthropic:day", settings.limits.aiPerDay, 86_400))) {
     throw new ServiceError("busy", "Daily AI budget reached");
   }
 
-  const body = JSON.stringify({
-    model,
-    store: false,
-    reasoning: { effort: "none" },
-    max_output_tokens: 1500,
-    input: [
-      { role: "system", content: `${instructions}\nLingua dell'interfaccia: ${languageNames[lang]}.` },
-      { role: "user", content: query },
-    ],
-    text: { format: { type: "json_schema", name: "search_intent", strict: true, schema: z.toJSONSchema(schema) } },
-  });
+  // The loop below retries, because it also covers an unusable answer.
+  const client = new Anthropic({ apiKey, maxRetries: 0, timeout: 12_000 });
 
   for (let attempt = 0; ; attempt++) {
     const started = Date.now();
     let status = "network_error";
     let retryable = true;
     try {
-      const response = await fetch("https://api.openai.com/v1/responses", {
-        method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
-        body,
-        cache: "no-store",
-        signal: AbortSignal.timeout(12_000),
+      const message = await client.messages.create({
+        model,
+        // Includes the model's own reasoning, which low effort keeps short.
+        max_tokens: 4000,
+        system: `${instructions}\nLingua dell'interfaccia: ${languageNames[lang]}.`,
+        messages: [{ role: "user", content: query }],
+        output_config: { effort: "low", format: zodOutputFormat(schema) },
       });
-      status = String(response.status);
-      if (response.ok) {
-        const intent = readIntent(await response.json(), schema);
-        if (intent) {
-          await setCached(cacheKey, intent, 86_400);
-          return intent;
-        }
-        status = "invalid_output";
-      } else {
-        retryable = response.status === 429 || response.status >= 500;
+      status = "200";
+      const intent = message.stop_reason === "refusal" ? declined : readIntent(message, schema);
+      if (intent) {
+        await setCached(cacheKey, intent, 86_400);
+        return intent;
       }
+      status = "invalid_output";
     } catch (error) {
-      log("warn", "openai.failed", { message: String(error) });
+      if (error instanceof Anthropic.APIError && error.status) {
+        status = String(error.status);
+        retryable = error.status === 429 || error.status >= 500;
+      }
+      log("warn", "anthropic.failed", { message: String(error) });
     } finally {
-      await trackCall({ service: "openai", operation: "interpret", market, status, durationMs: Date.now() - started });
+      await trackCall({ service: "anthropic", operation: "interpret", market, status, durationMs: Date.now() - started });
     }
-    if (!retryable || attempt === 1) throw new ServiceError("unavailable", `OpenAI failed: ${status}`);
+    if (!retryable || attempt === 1) throw new ServiceError("unavailable", `Anthropic failed: ${status}`);
     await new Promise((resolve) => setTimeout(resolve, 400));
   }
 }
 
-function readIntent(payload: unknown, schema: ReturnType<typeof intentSchema>): Intent | null {
-  const response = responseSchema.safeParse(payload);
-  if (!response.success || response.data.status !== "completed") return null;
-  const text = response.data.output
-    .flatMap((item) => item.content ?? [])
-    .find((part) => part.type === "output_text")?.text;
-  if (!text) return null;
+/** The API guarantees the shape but not the lengths, so the answer is validated again. */
+function readIntent(message: Anthropic.Message, schema: ReturnType<typeof intentSchema>): Intent | null {
+  const text = message.content.find((block) => block.type === "text")?.text;
+  if (message.stop_reason !== "end_turn" || !text) return null;
   try {
     const intent = schema.parse(JSON.parse(text));
     if (intent.status === "ok" && !intent.keywords.trim()) return null;

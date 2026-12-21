@@ -2,21 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { defaultMarket, markets } from "@/config/markets";
-import { ui, understoodText } from "@/i18n";
+import { formatTime, ui } from "@/i18n";
 import { href, type Lang } from "@/i18n/config";
-import type { SearchErrorCode, SearchEvent, SearchFilters, Understood } from "@/lib/search-events";
+import type { SearchErrorCode, SearchEvent, SearchFilters } from "@/lib/search-events";
 import type { Pick } from "@/server/engine/types";
 import { ProductList } from "./product-list";
 
 interface Progress {
   stage: "understand" | "search" | "select";
-  understood: Understood | null;
+  category: string;
   found: number | null;
 }
 type Outcome = Extract<SearchEvent, { type: "clarify" | "done" | "error" }>;
 
-const start: Progress = { stage: "understand", understood: null, found: null };
+const start: Progress = { stage: "understand", category: "", found: null };
 
 type Order = "recommended" | "discount" | "price";
 
@@ -68,7 +67,7 @@ export function Results({ lang, query, skipClarification, filters }: { lang: Lan
           if (abort.signal.aborted) return;
           setProgress((current) => ({
             stage: event.stage,
-            understood: event.stage === "search" ? event.understood : current.understood,
+            category: event.stage === "search" ? event.category : current.category,
             found: event.stage === "select" ? event.found : current.found,
           }));
         });
@@ -88,21 +87,22 @@ export function Results({ lang, query, skipClarification, filters }: { lang: Lan
 
   return (
     <section aria-live="polite" aria-busy={!outcome}>
-      {progress.understood && (
-        <p className="mb-5 text-mute">
-          <span className="font-medium text-ink">{copy.asked}</span> {understoodText(lang, progress.understood, markets[defaultMarket].currency)}
-        </p>
-      )}
       {!outcome && <Steps lang={lang} {...progress} />}
       {outcome?.type === "clarify" && <Clarify lang={lang} query={query} {...outcome} />}
       {outcome?.type === "error" && <Failure lang={lang} code={outcome.code} retry={retry} />}
       {outcome?.type === "done" &&
         (outcome.picks.length ? (
           <>
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-lg font-bold sm:text-xl tracking-tight">
-                {copy.count(outcome.picks.length)}
-              </h2>
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+              <div className="max-w-lg">
+                <p className="flex items-center gap-2.5 text-sm font-semibold text-save">
+                  <span aria-hidden className="live size-2.5 rounded-full bg-save" />
+                  <span>{copy.live} <time dateTime={outcome.checkedAt}>{formatTime(lang, outcome.checkedAt)}</time></span>
+                </p>
+                <h2 className="mt-2 text-xl leading-snug font-bold tracking-tight text-balance sm:text-2xl">
+                  {copy.heading(progress.category, outcome.picks.length)}
+                </h2>
+              </div>
               <label>
                 <span className="sr-only">{copy.sort}</span>
                 <select

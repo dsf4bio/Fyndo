@@ -34,7 +34,7 @@ function Labels({ lang, pick, lead }: { lang: Lang; pick: Pick; lead: boolean })
   return (
     <p className="flex flex-wrap gap-2">
       {lead && <span className={`${label} bg-sky`}><Trophy aria-hidden className="size-4 text-brand" />{ui[lang].product.firstChoice}</span>}
-      {offer && <span className={`${label} bg-sun/35`}><Zap aria-hidden className="size-4 fill-sun-deep" />{offer}</span>}
+      {offer && <span className={`${label} bg-sun/35`}><Zap aria-hidden className="size-4 shrink-0 fill-sun-deep" />{offer}</span>}
     </p>
   );
 }

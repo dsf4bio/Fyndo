@@ -1,4 +1,3 @@
-import type { Understood } from "@/lib/search-events";
 import type { Pick, Reason } from "@/server/engine/types";
 import type { Lang } from "./config";
 import { en } from "./ui/en";
@@ -23,6 +22,9 @@ export const formatMoment = (lang: Lang, iso: string) =>
     day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: TIME_ZONE,
   }).format(new Date(iso));
 
+export const formatTime = (lang: Lang, iso: string) =>
+  new Intl.DateTimeFormat(ui[lang].locale, { hour: "2-digit", minute: "2-digit", timeZone: TIME_ZONE }).format(new Date(iso));
+
 export function reasonText(lang: Lang, reason: Reason): string {
   const { reasons, basis } = ui[lang];
   switch (reason.code) {
@@ -46,19 +48,3 @@ export function kindLabel(lang: Lang, pick: Pick): string | null {
 
 export const ratingText = (lang: Lang, rating: number, reviews: number) =>
   ui[lang].product.rating(formatNumber(lang, rating), formatNumber(lang, reviews));
-
-export function understoodText(lang: Lang, understood: Understood, currency: string): string {
-  const copy = ui[lang].understood;
-  const min = understood.minPrice === null ? null : formatPrice(lang, understood.minPrice, currency, 0);
-  const max = understood.maxPrice === null ? null : formatPrice(lang, understood.maxPrice, currency, 0);
-  return [
-    understood.category,
-    understood.brand,
-    min && max ? copy.between(min, max) : max ? copy.upTo(max) : min && copy.from(min),
-    ...understood.required,
-    ...understood.preferred.map(copy.preferred),
-    ...understood.excluded.map(copy.excluded),
-  ]
-    .filter(Boolean)
-    .join(" · ");
-}

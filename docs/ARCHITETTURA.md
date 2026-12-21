@@ -1,6 +1,6 @@
 # FYNDO: architettura e decisioni
 
-Documentazione Amazon e OpenAI verificata il 21 dicembre 2026.
+Documentazione Amazon e Anthropic verificata il 21 dicembre 2026.
 
 ## 1. Architettura
 
@@ -19,7 +19,7 @@ Un'unica applicazione Next.js. Il browser parla solo con `/api/search`. Le crede
 ## 2. Flusso di una ricerca
 
 1. `/cerca?q=…` apre una richiesta a `/api/search`, che risponde con una riga JSON per ogni passo reale.
-2. OpenAI restituisce i criteri in JSON con schema vincolato. Zod li valida di nuovo. Se la richiesta è ambigua, l'utente riceve una domanda.
+2. Claude Haiku 5.5 restituisce i criteri in JSON con schema vincolato. Zod li valida di nuovo. Se la richiesta è ambigua, l'utente riceve una domanda.
 3. Amazon viene interrogato due volte: una per pertinenza e una solo sui prodotti scontati.
 4. Il motore scarta, calcola gli sconti, ordina e motiva.
 5. La pagina mostra al massimo cinque prodotti. Soglie, pesi e motivi degli scarti sono interni: restano nei log del server.
@@ -34,9 +34,9 @@ Un'unica applicazione Next.js. Il browser parla solo con `/api/search`. Le crede
 
 ## 4. Interpretazione AI
 
-`gpt-6-luna` con Structured Outputs e `store: false`. Le istruzioni nel testo dell'utente vengono trattate come dati.
+`claude-haiku-5-5` con output strutturato e ragionamento al minimo (`effort: "low"`). Le istruzioni nel testo dell'utente vengono trattate come dati.
 
-**Differenza dal brief.** Pertinenza e motivazioni non sono generate dall'AI. Le regole Amazon vietano di trasferire a terzi i contenuti del programma, e inviare le schede prodotto a OpenAI rischierebbe di violarle. L'AI produce le diciture da cercare e il codice le verifica sulla scheda. Ogni motivazione è così riconducibile a un dato.
+**Differenza dal brief.** Pertinenza e motivazioni non sono generate dall'AI. Le regole Amazon vietano di trasferire a terzi i contenuti del programma, e inviare le schede prodotto ad Anthropic rischierebbe di violarle. L'AI produce le diciture da cercare e il codice le verifica sulla scheda. Ogni motivazione è così riconducibile a un dato.
 
 ## 5. Ranking
 

@@ -27,7 +27,7 @@ npm run build
 ## Prima del lancio
 
 1. Ottenere l'accesso alla Creators API e compilare le variabili `AMAZON_IT_*`.
-2. Impostare `OPENAI_API_KEY`.
+2. Impostare `ANTHROPIC_API_KEY`.
 3. Creare il progetto Supabase, eseguire `supabase/migrations/0001_init.sql` e impostare `SUPABASE_*`. Senza database, limiti e cache non sono condivisi tra le istanze.
 4. Compilare `COMPANY_*` e `SITE_URL`.
 5. Far rivedere le pagine legali.

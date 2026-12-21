@@ -44,7 +44,7 @@ export async function* runSearch(
     return;
   }
 
-  yield { type: "stage", stage: "search", understood: summarize(intent) };
+  yield { type: "stage", stage: "search", category: intent.category };
   const query = toQuery(intent, settings);
   if (query.minPrice > query.maxPrice) {
     yield { type: "error", code: "price_out_of_range" };
@@ -119,18 +119,6 @@ function toQuery(
     maxPrice: Math.min(requirements.maxPrice, intent.maxPrice ?? Infinity),
     minRating: requirements.minRating,
     minDiscount: null,
-  };
-}
-
-function summarize(intent: Intent) {
-  return {
-    category: intent.category,
-    brand: intent.brand?.name ?? null,
-    minPrice: intent.minPrice,
-    maxPrice: intent.maxPrice,
-    required: intent.mustHave.map((need) => need.label),
-    preferred: intent.niceToHave.map((wish) => wish.label),
-    excluded: intent.exclude.map((unwanted) => unwanted.label),
   };
 }
 

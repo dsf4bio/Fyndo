@@ -3,7 +3,7 @@ import type { SearchEvent } from "@/lib/search-events";
 import { mergeSettings } from "../settings";
 
 const intent = {
-  status: "ok", clarification: null, category: "Trapano a batteria", searchIndex: "ToolsAndHomeImprovement",
+  status: "ok", clarification: null, category: "i trapani a batteria", searchIndex: "ToolsAndHomeImprovement",
   keywords: "trapano batteria", productTerms: ["trapano"], accessoryTerms: [], brand: { name: "Bosch", required: false },
   minPrice: null, maxPrice: 150, use: "domestico", mustHave: [], niceToHave: [], exclude: [],
 };
@@ -13,10 +13,13 @@ function world(reply: unknown, amazon: () => Response) {
   vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
     sent.push({ url, body: String(init.body) });
     if (url.includes("/auth/")) return Response.json({ access_token: "t", expires_in: 3600 });
-    if (url.includes("openai.com")) {
+    if (url.includes("anthropic.com")) {
       return Response.json({
-        status: "completed",
-        output: [{ type: "message", content: [{ type: "output_text", text: typeof reply === "string" ? reply : JSON.stringify(reply) }] }],
+        type: "message", role: "assistant", stop_reason: reply === null ? "refusal" : "end_turn",
+        content: reply === null ? [] : [
+          { type: "thinking", thinking: "", signature: "s" },
+          { type: "text", text: typeof reply === "string" ? reply : JSON.stringify(reply) },
+        ],
       });
     }
     return amazon();
@@ -41,7 +44,7 @@ beforeEach(() => {
   vi.resetModules();
   sent.length = 0;
   for (const level of ["info", "warn", "error"] as const) vi.spyOn(console, level).mockImplementation(() => {});
-  vi.stubEnv("OPENAI_API_KEY", "k");
+  vi.stubEnv("ANTHROPIC_API_KEY", "k");
   for (const name of ["CLIENT_ID", "CLIENT_SECRET", "PARTNER_TAG"]) vi.stubEnv(`AMAZON_IT_${name}`, "x");
 });
 afterEach(() => {
@@ -54,11 +57,16 @@ it("goes from a sentence to a verified product, and never sends Amazon data to t
   world(intent, () => Response.json({ searchResult: { items: [amazonItem] } }));
   const events = await run();
   expect(events.map((event) => (event.type === "stage" ? event.stage : event.type))).toEqual(["understand", "search", "select", "done"]);
+  expect(events[1]).toEqual({ type: "stage", stage: "search", category: intent.category });
   expect(events.at(-1)).toMatchObject({ picks: [{ id: "A1", price: 99, reasons: [{ code: "matches", labels: ["Bosch"] }, { code: "well_rated" }] }] });
-  const toAi = sent.filter((call) => call.url.includes("openai.com"));
+  const toAi = sent.filter((call) => call.url.includes("anthropic.com"));
   expect(toAi).toHaveLength(1);
   expect(toAi[0]!.body).not.toContain("segreto");
   expect(toAi[0]!.body).toContain("Lingua dell'interfaccia: inglese");
+  expect(JSON.parse(toAi[0]!.body)).toMatchObject({ model: "claude-haiku-5-5", output_config: { effort: "low", format: { type: "json_schema" } } });
+  // The API rejects a schema with length or number limits.
+  const { schema } = JSON.parse(toAi[0]!.body).output_config.format;
+  expect(JSON.stringify(schema)).not.toMatch(/"(maxLength|maxItems|minimum|maximum|oneOf)":/);
 });
 
 it("asks when the request is ambiguous, without calling Amazon", async () => {
@@ -71,6 +79,11 @@ it("asks when the request is ambiguous, without calling Amazon", async () => {
 it("refuses AI output that breaks the schema", async () => {
   world("{\"status\":\"ok\"}", () => Response.json({}));
   await expect(run()).rejects.toMatchObject({ code: "unavailable" });
+});
+
+it("tells the visitor when the AI declines a request", async () => {
+  world(null, () => Response.json({}));
+  expect((await run()).at(-1)).toEqual({ type: "error", code: "unsupported" });
 });
 
 it("does not spend an AI call when the store is not configured", async () => {
