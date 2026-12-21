@@ -51,15 +51,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <div className="-mt-20 bg-linear-to-b from-[#e6eaff] via-[#eaf1ff] to-paper pt-20">
         <div className={`${container} max-w-3xl pt-2 text-center sm:pt-6`}>
           <HeroArt className="mx-auto w-28 sm:w-40" />
-          <p className="mt-3 inline-block rounded-full bg-mint px-3.5 py-1.5 text-sm font-semibold text-save">FYNDO · {hero.badge}</p>
-          <h1 className="mt-4 text-[1.8rem] leading-[1.15] font-extrabold tracking-tight sm:text-5xl">{hero.title}</h1>
-          <p className="mx-auto mt-3 max-w-2xl text-mute sm:mt-4 sm:text-lg">{hero.subtitle}</p>
+          <h1 className="mt-3 text-[1.8rem] leading-[1.15] font-extrabold tracking-tight sm:text-5xl">{hero.title}</h1>
+          <p className="mx-auto mt-3 max-w-2xl text-mute sm:mt-4 sm:text-xl">{hero.subtitle}</p>
           <div className="mt-6 text-left">
-            {/* The field has its own label for screen readers. */}
-            <p aria-hidden className="mb-2 px-1 font-semibold">{ui[lang].searchBar.label}</p>
             <SearchBar lang={lang} />
           </div>
-          <p className="mt-3 text-sm text-mute">{hero.note}</p>
           <ul aria-label={hero.examplesLabel} className="strip mt-4 flex gap-2 text-left sm:flex-wrap sm:justify-center">
             {hero.examples.map((example) => (
               <li key={example} className="shrink-0">
@@ -73,7 +69,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </li>
             ))}
           </ul>
-          <div className="mt-8 border-t border-line pt-6">
+          <div className="mt-6">
             <RotatingBenefits items={hero.benefits} />
           </div>
         </div>

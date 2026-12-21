@@ -6,11 +6,11 @@ const italianPrevails = <p>This is a translation. If it differs from the Italian
 export const en: PagesCopy = {
   how: {
     title: "How it works",
-    description: "Describe what you need: FYNDO reads your request and shows you the deals that suit you best.",
+    description: "Type a product: FYNDO compares prices and discounts and shows you the best deals.",
     body: (
       <>
-        <p className="text-lg">Write what you need as you would say it to a person. FYNDO does the rest.</p>
-        <h2>Describe the product</h2>
+        <p className="text-lg">Type what you want to buy. FYNDO does the rest.</p>
+        <h2>Search for the product</h2>
         <p>Say what you need, how much you want to spend and which features matter. An artificial intelligence model turns your sentence into a precise search.</p>
         <h2>We search and compare</h2>
         <p>We read prices, discounts and features from Amazon. What counts first is how well a product matches your request, then its value: discount, price, features, ratings and promotions. Commissions do not affect the order.</p>

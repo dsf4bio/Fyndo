@@ -4,11 +4,11 @@ import type { PagesCopy } from "./index";
 export const it: PagesCopy = {
   how: {
     title: "Come funziona",
-    description: "Descrivi cosa cerchi: FYNDO legge la richiesta e ti mostra le offerte più adatte.",
+    description: "Scrivi il prodotto: FYNDO confronta prezzi e sconti e ti mostra le offerte migliori.",
     body: (
       <>
         <p className="text-lg">Scrivi cosa cerchi come lo diresti a una persona. Al resto pensa FYNDO.</p>
-        <h2>Descrivi il prodotto</h2>
+        <h2>Cerca il prodotto</h2>
         <p>Indica che cosa ti serve, quanto vuoi spendere e le caratteristiche importanti. Un modello di intelligenza artificiale traduce la frase in una ricerca precisa.</p>
         <h2>Noi cerchiamo e confrontiamo</h2>
         <p>Leggiamo prezzi, sconti e caratteristiche da Amazon. Conta prima quanto il prodotto risponde alla tua richiesta, poi la convenienza: sconto, prezzo, caratteristiche, valutazioni e promozioni. Le commissioni non influenzano l&apos;ordine.</p>
