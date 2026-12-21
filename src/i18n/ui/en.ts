@@ -6,7 +6,7 @@ export const en: Ui = {
     title: "FYNDO: find online deals by describing what you need",
     description: "Write what you need, budget included. FYNDO compares prices and discounts on Amazon and suggests a few deals, with the reason for each choice.",
   },
-  tagline: "Find what you want. Pay less.",
+  tagline: "Tell us what you need. Pay less.",
   nav: { label: "Main", home: "Home", search: "Search", searchLong: "Search products", deals: "Deals", list: "My list", how: "How it works", guides: "Guides", info: "Info", language: "Language" },
   skip: "Skip to content",
   footer: {
@@ -20,9 +20,9 @@ export const en: Ui = {
   },
   searchBar: { label: "What are you looking for?", placeholder: "Cordless vacuum cleaner for pet hair", button: "Find my deal" },
   hero: {
-    title: "Find what you want.",
+    title: "Tell us what you need.",
     phrases: ["Pay less.", "Flash deals.", "Low prices.", "Real savings."],
-    subtitle: "Describe what you are looking for. We find the best deals.",
+    subtitle: "We compare prices and discounts on Amazon and suggest the best deals.",
     examplesLabel: "Example searches",
     examples: ["Laptop for coding, at least 16 GB of RAM", "Robot mop, up to 400 euros", "Bluetooth headphones with noise cancelling"],
   },

@@ -20,7 +20,7 @@ export function Header({ lang }: { lang: Lang }) {
   ] as const;
   return (
     <header className={`${container} relative z-10 flex h-20 items-center gap-8`}>
-      <Link href={href(lang, "home")} className="mr-auto py-2 text-[1.75rem]">
+      <Link href={href(lang, "home")} className="mr-auto flex py-2 text-[1.75rem]">
         <Logo />
       </Link>
       <nav aria-label={nav.label} className="whitespace-nowrap max-lg:hidden">

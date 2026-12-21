@@ -20,10 +20,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     description: meta.description,
     openGraph: { siteName: "FYNDO", type: "website", locale: locale.replace("-", "_") },
     twitter: { card: "summary_large_image" },
+    // Dark Reader, also built into some browsers, leaves the page alone when it finds this.
+    other: { "darkreader-lock": "true" },
   };
 }
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "only light" };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const lang = await readLang(params);

@@ -53,7 +53,7 @@ export const es: PagesCopy = {
         <ul>
           <li><strong>Texto de la búsqueda.</strong> Sirve para encontrar los productos. No lo vinculamos a tu identidad ni lo guardamos en un archivo. Los criterios obtenidos permanecen en la memoria temporal del servidor durante 24 horas como máximo, para no repetir el mismo análisis. No escribas datos personales en la búsqueda.</li>
           <li><strong>Tu lista.</strong> Los códigos de los productos que guardas con el corazón se quedan en tu navegador. Cuando abres la lista, nuestro servidor los recibe para pedir a Amazon los precios actuales. No los vinculamos a ti ni los conservamos como lista.</li>
-          <li><strong>Dirección IP.</strong> Sirve para que el sitio funcione y para limitar los abusos. Para contar las peticiones mantenemos en la memoria temporal una versión cifrada de forma irreversible, que cambia cada día.</li>
+          <li><strong>Dirección IP.</strong> Sirve para que el sitio funcione y para limitar los abusos. El proveedor de alojamiento obtiene de ella el país, para abrir la página de inicio en tu idioma. Para contar las peticiones mantenemos en la memoria temporal una versión cifrada de forma irreversible, que cambia cada día.</li>
           <li><strong>Datos técnicos sobre errores.</strong> Sirven para corregir fallos. Excluimos el texto de la búsqueda.</li>
         </ul>
         <h2>Base jurídica</h2>
@@ -72,10 +72,11 @@ export const es: PagesCopy = {
   },
   cookie: {
     title: "Política de cookies",
-    description: "FYNDO no instala cookies ni usa herramientas de seguimiento. Cómo funciona tu lista y qué ocurre cuando abres un enlace a Amazon.",
+    description: "FYNDO no usa cookies de perfilado ni herramientas de seguimiento. Cómo funciona tu lista y qué ocurre cuando abres un enlace a Amazon.",
     body: (
       <>
-        <p className="text-lg">FYNDO no instala cookies ni usa herramientas de seguimiento.</p>
+        <p className="text-lg">FYNDO no usa cookies de perfilado ni herramientas de seguimiento.</p>
+        <p>Si eliges un idioma en el menú, una cookie técnica llamada <code>lang</code> lo recuerda durante un año. Solo contiene el código del idioma.</p>
         <p>Por eso no ves un aviso de consentimiento. Si en el futuro añadimos cookies no necesarias, antes pediremos tu consentimiento.</p>
         <h2>Tu lista</h2>
         <p>Cuando tocas el corazón, tu navegador guarda el código del producto en su almacenamiento local (<em>local storage</em>). Solo sirve para mostrarte la lista que has creado. Permanece en el dispositivo hasta que quitas los productos o borras los datos del sitio en el navegador.</p>

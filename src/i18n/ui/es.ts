@@ -6,7 +6,7 @@ export const es: Ui = {
     title: "FYNDO: encuentra ofertas online describiendo lo que buscas",
     description: "Escribe lo que necesitas, también tu presupuesto. FYNDO compara precios y descuentos en Amazon y te propone pocas ofertas, con el motivo de cada una.",
   },
-  tagline: "Encuentra lo que quieres. Paga menos.",
+  tagline: "Di lo que necesitas. Paga menos.",
   nav: { label: "Principal", home: "Inicio", search: "Buscar", searchLong: "Buscar productos", deals: "Ofertas", list: "Mi lista", how: "Cómo funciona", guides: "Guías", info: "Info", language: "Idioma" },
   skip: "Ir al contenido",
   footer: {
@@ -20,9 +20,9 @@ export const es: Ui = {
   },
   searchBar: { label: "¿Qué buscas?", placeholder: "Aspiradora sin cable para mascotas", button: "Buscar oferta" },
   hero: {
-    title: "Encuentra lo que quieres.",
+    title: "Di lo que necesitas.",
     phrases: ["Paga menos.", "Ofertas flash.", "Precios bajos.", "Ahorro real."],
-    subtitle: "Describe lo que buscas. Nosotros encontramos las mejores ofertas.",
+    subtitle: "Comparamos precios y descuentos en Amazon y te proponemos las mejores ofertas.",
     examplesLabel: "Ejemplos de búsqueda",
     examples: ["Portátil para programar, mínimo 16 GB de RAM", "Robot friegasuelos, máximo 400 euros", "Auriculares Bluetooth con cancelación de ruido"],
   },

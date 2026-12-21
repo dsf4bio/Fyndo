@@ -53,7 +53,7 @@ export const en: PagesCopy = {
         <ul>
           <li><strong>Search text.</strong> We need it to find products. We do not link it to your identity and do not store it in an archive. The criteria derived from it stay in the server&apos;s temporary memory for 24 hours at most, so as not to repeat the same analysis. Do not write personal data in a search.</li>
           <li><strong>Your list.</strong> The codes of the products you save with the heart stay in your browser. When you open the list, our server receives them to ask Amazon for current prices. We do not link them to you or keep them as a list.</li>
-          <li><strong>IP address.</strong> It is needed to run the site and limit abuse. To count requests we keep an irreversibly hashed version in temporary memory, which changes every day.</li>
+          <li><strong>IP address.</strong> It is needed to run the site and limit abuse. Our hosting provider derives your country from it, to open the home page in your language. To count requests we keep an irreversibly hashed version in temporary memory, which changes every day.</li>
           <li><strong>Technical error data.</strong> We use it to fix faults. We leave out the search text.</li>
         </ul>
         <h2>Legal basis</h2>
@@ -72,10 +72,11 @@ export const en: PagesCopy = {
   },
   cookie: {
     title: "Cookie Policy",
-    description: "FYNDO sets no cookies and uses no tracking tools. How your list works and what happens when you open a link to Amazon.",
+    description: "FYNDO uses no profiling cookies and no tracking tools. How your list works and what happens when you open a link to Amazon.",
     body: (
       <>
-        <p className="text-lg">FYNDO sets no cookies and uses no tracking tools.</p>
+        <p className="text-lg">FYNDO uses no profiling cookies and no tracking tools.</p>
+        <p>If you pick a language from the menu, a technical cookie called <code>lang</code> remembers it for one year. It holds the language code only.</p>
         <p>That is why you see no consent banner. If we ever introduce non-essential cookies, we will ask for your consent first.</p>
         <h2>Your list</h2>
         <p>When you tap the heart, your browser saves the product code in its local storage. It is used only to show you the list you made. It stays on your device until you remove the products or clear the site data in your browser.</p>

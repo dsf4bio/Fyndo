@@ -23,7 +23,8 @@
 }
 
 @layer base {
-  html { scroll-padding-top: 1.5rem; }
+  /* "only" also stops browsers that darken pages by themselves. */
+  html { color-scheme: only light; scroll-padding-top: 1.5rem; }
   body { @apply bg-paper font-sans text-ink antialiased; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }

@@ -61,7 +61,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </div>
             <HeroArt className="w-full" />
           </div>
-          <div className="relative mt-5 sm:-mt-2">
+          <div className="relative mt-5 sm:mt-6">
             <SearchBar lang={lang} />
           </div>
           <ul aria-label={hero.examplesLabel} className="strip mt-4 flex gap-2 sm:flex-wrap">

@@ -76,7 +76,7 @@ Le modifiche valgono entro un minuto. Un valore non valido viene ignorato e segn
 
 ## Lingue
 
-Italiano senza prefisso, inglese su `/en`, spagnolo su `/es`, con indirizzi tradotti e collegati tra loro per i motori di ricerca. La lingua non viene mai cambiata in automatico. L'AI riceve la richiesta in qualsiasi lingua ma produce parole di ricerca in italiano, perché il catalogo è Amazon.it. I nomi dei prodotti restano quindi in italiano.
+Italiano senza prefisso, inglese su `/en`, spagnolo su `/es`, con indirizzi tradotti e collegati tra loro per i motori di ricerca. La home si apre nella lingua del paese del visitatore (`src/proxy.ts`, intestazione di Vercel). La scelta dal menu è ricordata in un cookie tecnico e ha la precedenza. I motori di ricerca e le altre pagine non vengono reindirizzati. L'AI riceve la richiesta in qualsiasi lingua ma produce parole di ricerca in italiano, perché il catalogo è Amazon.it. I nomi dei prodotti restano quindi in italiano.
 
 ## SEO
 

@@ -4,17 +4,19 @@ import { useEffect, useState } from "react";
 
 const READ_MS = 2800;
 
-/** Shows each phrase once, then rests on the first, so nothing keeps moving while people type. */
+/** Shows the phrases in a loop. It waits while someone is typing, and stays still if motion is reduced. */
 export function RotatingPhrase({ phrases }: { phrases: string[] }) {
   const [step, setStep] = useState(0);
   const current = step % phrases.length;
   const previous = (current + phrases.length - 1) % phrases.length;
 
   useEffect(() => {
-    if (step === phrases.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setTimeout(() => setStep(step + 1), READ_MS);
-    return () => clearTimeout(timer);
-  }, [step, phrases.length]);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      if (!document.activeElement?.matches("input")) setStep((value) => value + 1);
+    }, READ_MS);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <>

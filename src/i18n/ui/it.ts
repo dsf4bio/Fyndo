@@ -4,7 +4,7 @@ export const it = {
     title: "FYNDO: trova offerte online descrivendo cosa cerchi",
     description: "Scrivi cosa ti serve, anche con il budget. FYNDO confronta prezzi e sconti su Amazon e ti propone poche offerte, con il motivo di ogni scelta.",
   },
-  tagline: "Trova quello che vuoi. Paga meno.",
+  tagline: "Scrivi cosa ti serve. Paga meno.",
   nav: { label: "Principale", home: "Home", search: "Cerca", searchLong: "Cerca prodotti", deals: "Offerte", list: "La mia lista", how: "Come funziona", guides: "Guide", info: "Info", language: "Lingua" },
   skip: "Vai al contenuto",
   footer: {
@@ -18,10 +18,10 @@ export const it = {
   },
   searchBar: { label: "Cosa cerchi?", placeholder: "Aspirapolvere senza fili per animali", button: "Trova l'offerta" },
   hero: {
-    title: "Trova quello che vuoi.",
+    title: "Scrivi cosa ti serve.",
     /** Shown one after the other. Keep them short: each must fit on one line of a phone. */
     phrases: ["Paga meno.", "Offerte lampo.", "Prezzi bassi.", "Sconti veri."],
-    subtitle: "Descrivi quello che cerchi. Noi troviamo le occasioni migliori.",
+    subtitle: "Confrontiamo prezzi e sconti su Amazon e ti proponiamo le offerte migliori.",
     examplesLabel: "Esempi di ricerca",
     examples: ["Portatile per programmare, almeno 16 GB di RAM", "Robot lavapavimenti, massimo 400 euro", "Cuffie Bluetooth con cancellazione del rumore"],
   },
