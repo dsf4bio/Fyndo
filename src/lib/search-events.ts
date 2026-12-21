@@ -25,4 +25,7 @@ export type SearchEvent =
   | { type: "done"; picks: Pick[]; checkedAt: string }
   | { type: "error"; code: SearchErrorCode };
 
+/** The /api/list response. */
+export type ListAnswer = { picks: Pick[]; checkedAt: string } | { code: SearchErrorCode };
+
 export const MAX_QUERY_LENGTH = 300;

@@ -52,6 +52,11 @@ function rejectionOf(product: Product, criteria: Criteria, rules: EngineSettings
   return product.reviewCount < rules.minReviews ? "requirements" : null;
 }
 
+export function toPick(product: Product, discount: Pick["discount"], kind: Pick["kind"], reasons: Reason[]): Pick {
+  const { declaredDiscount: _d, ratingFilter: _f, inStock: _s, ...facts } = product;
+  return { ...facts, discount, kind, reasons };
+}
+
 /** Filters, ranks and explains. Pure: the same input always gives the same selection. */
 export function select(
   products: Product[],
@@ -135,8 +140,7 @@ export function select(
     }
     if (!reasons.length) reasons.push({ code: "relevant" });
 
-    const { declaredDiscount: _d, ratingFilter: _f, inStock: _s, ...facts } = product;
-    const pick: Pick = { ...facts, discount, kind, reasons: reasons.slice(0, 2) };
+    const pick = toPick(product, discount, kind, reasons.slice(0, 2));
     // Relevance comes first: a discount can only win inside the same band.
     return { pick, band: Math.round(relevance * 2), score };
   });

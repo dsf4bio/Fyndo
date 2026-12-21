@@ -1,4 +1,3 @@
-import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { defaultMarket, markets, type MarketCode } from "@/config/markets";
 import { defaultLang, langs } from "@/i18n/config";
@@ -7,7 +6,7 @@ import { runSearch } from "@/server/engine/search";
 import { ServiceError } from "@/server/errors";
 import { reportError } from "@/server/log";
 import { getSettings } from "@/server/settings";
-import { withinLimit } from "@/server/store";
+import { visitorWithinLimit } from "@/server/visitor";
 
 export const maxDuration = 60;
 
@@ -32,15 +31,6 @@ const headers = { "cache-control": "no-store", "x-content-type-options": "nosnif
 const fail = (code: Extract<SearchEvent, { type: "error" }>["code"], status: number) =>
   Response.json({ type: "error", code } satisfies SearchEvent, { status, headers });
 
-const salt = process.env.SUPABASE_SECRET_KEY ?? randomUUID();
-
-/** Counts searches per visitor without storing the address: the hash changes every day. */
-function visitorKey(request: Request): string {
-  const address = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  const day = new Date().toISOString().slice(0, 10);
-  return `visitor:${createHash("sha256").update(`${salt}:${day}:${address}`).digest("hex")}`;
-}
-
 export async function POST(request: Request) {
   const site = request.headers.get("sec-fetch-site");
   if (site && site !== "same-origin") return fail("invalid", 403);
@@ -50,7 +40,7 @@ export async function POST(request: Request) {
 
   const settings = await getSettings(body.data.market);
   if (!settings) return fail("not_configured", 503);
-  if (!(await withinLimit(visitorKey(request), settings.limits.searchesPerMinutePerVisitor, 60))) {
+  if (!(await visitorWithinLimit(request, "visitor", settings.limits))) {
     return fail("too_many", 429);
   }
 

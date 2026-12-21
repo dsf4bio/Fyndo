@@ -7,7 +7,7 @@ export const es: Ui = {
     description: "Escribe lo que necesitas, también tu presupuesto. FYNDO compara precios y descuentos en Amazon y te propone pocas ofertas, con el motivo de cada una.",
   },
   tagline: "Encuentra lo que quieres. Paga menos.",
-  nav: { label: "Principal", home: "Inicio", search: "Buscar", searchLong: "Buscar productos", deals: "Ofertas", how: "Cómo funciona", guides: "Guías", info: "Info", language: "Idioma" },
+  nav: { label: "Principal", home: "Inicio", search: "Buscar", searchLong: "Buscar productos", deals: "Ofertas", list: "Mi lista", how: "Cómo funciona", guides: "Guías", info: "Info", language: "Idioma" },
   skip: "Ir al contenido",
   footer: {
     associate: "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.",
@@ -88,6 +88,19 @@ export const es: Ui = {
     retry: "Reintentar",
     nothingTitle: "No hemos encontrado una oferta que recomendarte",
     nothingText: "Prueba a subir el precio máximo, quitar una característica o usar otras palabras.",
+  },
+  list: {
+    title: "Mi lista",
+    lead: "Los productos que has guardado, con los precios actuales en Amazon. La lista se queda en este dispositivo.",
+    save: "Guardar en la lista",
+    remove: "Quitar de la lista",
+    count: (count) => (count === 1 ? "1 producto guardado" : `${count} productos guardados`),
+    full: (max) => `La lista está llena: admite ${max} productos. Quita uno para añadir este.`,
+    loading: "Leemos los precios actualizados…",
+    emptyTitle: "La lista está vacía",
+    emptyText: "Toca el corazón junto a un producto para encontrarlo aquí. No necesitas una cuenta.",
+    gone: (count) => (count === 1 ? "1 producto guardado no está disponible en este momento." : `${count} productos guardados no están disponibles en este momento.`),
+    removeGone: "Quitar de la lista",
   },
   product: {
     firstChoice: "Primera opción",

@@ -2,6 +2,7 @@ import { ArrowRight, Trophy, Zap } from "lucide-react";
 import { formatPrice, kindLabel, ratingText, reasonText, ui } from "@/i18n";
 import type { Lang } from "@/i18n/config";
 import type { Pick } from "@/server/engine/types";
+import { SaveButton } from "./save-button";
 
 function DiscountBadge({ lang, percent }: { lang: Lang; percent: number }) {
   return (
@@ -60,7 +61,7 @@ function Price({ lang, pick, className }: { lang: Lang; pick: Pick; className: s
 /** Small card for the row of offers on the homepage. */
 export function OfferTile({ lang, pick }: { lang: Lang; pick: Pick }) {
   return (
-    <li className="w-48 shrink-0 snap-start sm:w-auto">
+    <li className="relative w-48 shrink-0 snap-start sm:w-auto">
       <a href={pick.url} target="_blank" rel="sponsored nofollow noopener" className="card flex h-full flex-col p-4 transition-colors hover:border-brand">
         <span className="mb-3 block aspect-square"><ProductImage pick={pick} /></span>
         <span className="mb-3 line-clamp-2 font-semibold leading-snug">{pick.title}</span>
@@ -69,6 +70,7 @@ export function OfferTile({ lang, pick }: { lang: Lang; pick: Pick }) {
           {ui[lang].product.cta} <ArrowRight aria-hidden className="size-4" />
         </span>
       </a>
+      <SaveButton lang={lang} id={pick.id} title={pick.title} className="absolute! top-2 right-2" />
     </li>
   );
 }
@@ -91,7 +93,10 @@ export function ProductCard({ lang, pick, index, lead }: { lang: Lang; pick: Pic
         </div>
 
         <div className="col-start-2 space-y-3 md:col-start-3 md:row-span-2 md:row-start-1">
-          <Price lang={lang} pick={pick} className="text-3xl" />
+          <div className="flex items-start justify-between gap-2">
+            <Price lang={lang} pick={pick} className="text-3xl" />
+            <SaveButton lang={lang} id={pick.id} title={pick.title} />
+          </div>
           <a
             href={pick.url}
             target="_blank"

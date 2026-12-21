@@ -4,7 +4,7 @@ Documentazione Amazon e Anthropic verificata il 21 dicembre 2026.
 
 ## 1. Architettura
 
-Un'unica applicazione Next.js. Il browser parla solo con `/api/search`. Le credenziali restano sul server.
+Un'unica applicazione Next.js. Il browser parla solo con `/api/search` e `/api/list`. Le credenziali restano sul server.
 
 | Strato | Dove | Responsabilità |
 |---|---|---|
@@ -13,7 +13,7 @@ Un'unica applicazione Next.js. Il browser parla solo con `/api/search`. Le crede
 | Interpretazione AI | `src/server/ai` | Dal testo dell'utente a criteri validati. Non vede mai dati di prodotto |
 | Marketplace | `src/server/marketplaces.ts`, `src/server/amazon` | Ricerca, cache, quote, retry, validazione delle risposte |
 | Motore | `src/server/engine` | Filtri, sconti, ranking, motivazioni. Funzioni pure e testate |
-| Dati operativi | `src/server/store.ts`, `supabase/migrations` | Cache, limiti, impostazioni, registro chiamate |
+| Dati operativi | `src/server/store.ts`, `supabase/migrations` | Cache e limiti nella memoria del server. Supabase è facoltativo e oggi non è in uso |
 | Mercati | `src/config/markets.ts` | Paese, valuta, lingua, marketplace, regole |
 
 ## 2. Flusso di una ricerca
@@ -27,9 +27,9 @@ Un'unica applicazione Next.js. Il browser parla solo con `/api/search`. Le crede
 ## 3. Integrazione Amazon
 
 - `POST https://creatorsapi.amazon/catalog/v1/searchItems`, token OAuth2 dall'endpoint europeo (credenziali v3.2).
-- Quota iniziale: 1 chiamata al secondo e 8.640 al giorno. È applicata in modo condiviso tramite il database.
+- Quota iniziale: 1 chiamata al secondo e 8.640 al giorno. Senza database ogni server la applica per conto suo.
 - Retry solo su 401, 429, 5xx ed errori di rete, per un massimo di tre tentativi.
-- Offerte in cache per 30 minuti (Amazon ne consente 60). Nessuna copia nel browser. Immagini servite da Amazon.
+- Offerte in cache per 30 minuti (Amazon ne consente 60). Nel browser restano solo i codici dei prodotti salvati. Immagini servite da Amazon.
 - Il link di affiliazione si usa come arriva, senza redirect.
 
 ## 4. Interpretazione AI
@@ -51,13 +51,19 @@ Un'unica applicazione Next.js. Il browser parla solo con `/api/search`. Le crede
 | Flash deal | Promozione attiva comunicata da Amazon |
 | Prezzo insolito | Sconto di almeno il 60% su un prezzo praticato **e** prezzo entro metà della mediana di almeno quattro prodotti |
 
-Tutte le soglie sono nella colonna `markets.settings`. Esempio:
+Le soglie sono in `src/config/markets.ts`. Con Supabase attivo si possono cambiare senza deploy dalla colonna `markets.settings`:
 
 ```sql
 update markets set settings = '{"requirements": {"minReviews": 50}}' where code = 'IT';
 ```
 
 Le modifiche valgono entro un minuto. Un valore non valido viene ignorato e segnalato.
+
+## Lista salvata
+
+- Il cuore salva in `localStorage` (`fyndo:list`) solo i codici dei prodotti, al massimo 20. Titoli, prezzi e immagini non si possono conservare secondo le regole Amazon.
+- `/lista` invia i codici a `/api/list`, che legge le offerte attuali con `getItems` (10 codici per chiamata, cache di 30 minuti per prodotto).
+- I prodotti non più in vendita restano salvati e vengono segnalati. La pagina non è indicizzata.
 
 ## 6. Design system
 

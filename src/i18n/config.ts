@@ -12,6 +12,7 @@ export const routes = {
   home: { it: "", en: "", es: "" },
   search: { it: "cerca", en: "search", es: "buscar" },
   deals: { it: "offerte", en: "deals", es: "ofertas" },
+  list: { it: "lista", en: "list", es: "lista" },
   how: { it: "come-funziona", en: "how-it-works", es: "como-funciona" },
   affiliation: { it: "affiliazione", en: "affiliate", es: "afiliacion" },
   privacy: { it: "privacy", en: "privacy", es: "privacidad" },

@@ -6,7 +6,8 @@ import { log } from "../log";
 import { trackCall, withinLimit } from "../store";
 import { readProducts } from "./map";
 
-const SEARCH_URL = "https://creatorsapi.amazon/catalog/v1/searchItems";
+const API_URL = "https://creatorsapi.amazon/catalog/v1";
+const MAX_IDS = 10;
 const RESOURCES = [
   "images.primary.large",
   "itemInfo.title",
@@ -96,13 +97,9 @@ export async function searchAmazon(
   market: MarketCode,
   settings: EngineSettings,
 ): Promise<Product[]> {
-  const { partnerTag } = credentials(market);
-  const { host, language } = markets[market].amazon;
   // Amazon accepts whole numbers from 1 to 4. The engine rejects products when this is looser than required.
   const ratingFilter = Math.min(4, Math.floor(query.minRating));
-  const body = JSON.stringify({
-    partnerTag,
-    marketplace: host,
+  return request("searchItems", ratingFilter, market, settings, {
     keywords: query.keywords,
     searchIndex: query.searchIndex,
     ...(query.brand && { brand: query.brand }),
@@ -112,6 +109,35 @@ export async function searchAmazon(
     ...(query.minDiscount && { minSavingPercent: query.minDiscount }),
     condition: "New",
     itemCount: 10,
+  });
+}
+
+/** Current data of known products. Those Amazon no longer sells are missing from the answer. */
+export async function lookUpAmazon(ids: string[], market: MarketCode, settings: EngineSettings): Promise<Product[]> {
+  const products: Product[] = [];
+  for (let start = 0; start < ids.length; start += MAX_IDS) {
+    products.push(...(await request("getItems", null, market, settings, {
+      itemIds: ids.slice(start, start + MAX_IDS),
+      itemIdType: "ASIN",
+      condition: "New",
+    })));
+  }
+  return products;
+}
+
+async function request(
+  operation: "searchItems" | "getItems",
+  ratingFilter: number | null,
+  market: MarketCode,
+  settings: EngineSettings,
+  parameters: object,
+): Promise<Product[]> {
+  const { partnerTag } = credentials(market);
+  const { host, language } = markets[market].amazon;
+  const body = JSON.stringify({
+    partnerTag,
+    marketplace: host,
+    ...parameters,
     languagesOfPreference: [language],
     currencyOfPreference: markets[market].currency,
     resources: RESOURCES,
@@ -125,7 +151,7 @@ export async function searchAmazon(
     let wait = 500 * 2 ** attempt;
     try {
       const token = await getToken(market);
-      const response = await fetch(SEARCH_URL, {
+      const response = await fetch(`${API_URL}/${operation}`, {
         method: "POST",
         headers: {
           "content-type": "application/json",
@@ -153,10 +179,10 @@ export async function searchAmazon(
       if (error instanceof ServiceError) status = "token_error";
       log("warn", "amazon.failed", { message: String(error) });
     } finally {
-      await trackCall({ service: "amazon", operation: "searchItems", market, status, durationMs: Date.now() - started });
+      await trackCall({ service: "amazon", operation, market, status, durationMs: Date.now() - started });
     }
     if (!retryable || attempt === MAX_ATTEMPTS || wait > 5000) {
-      throw new ServiceError(status.startsWith("429") ? "busy" : "unavailable", `Amazon search failed: ${status}`);
+      throw new ServiceError(status.startsWith("429") ? "busy" : "unavailable", `Amazon ${operation} failed: ${status}`);
     }
     await pause(wait);
   }

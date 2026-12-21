@@ -3,9 +3,10 @@ import type { EngineSettings, MarketCode } from "@/config/markets";
 import type { Lang } from "@/i18n/config";
 import type { SearchEvent, SearchFilters } from "@/lib/search-events";
 import { interpret, type Intent } from "../ai/intent";
+import { ServiceError } from "../errors";
 import { log, reportError } from "../log";
-import { marketplaceConfigured, searchMarketplace, type Listing } from "../marketplaces";
-import { select, type Criteria } from "./select";
+import { lookUpMarketplace, marketplaceConfigured, searchMarketplace, type Listing } from "../marketplaces";
+import { select, toPick, verifiedDiscount, type Criteria } from "./select";
 import type { MarketplaceQuery, Pick } from "./types";
 
 /** The whole search. Each step is announced when it really starts, with the numbers it produced. */
@@ -98,6 +99,16 @@ export async function findDeals(
     .filter((pick, index, all) => all.findIndex((other) => other.id === pick.id) === index)
     .slice(0, settings.requirements.maxResults);
   return { picks, checkedAt: oldest(listings) };
+}
+
+/** The visitor's own choices: current offers only, with no ranking and no selection. */
+export async function findSaved(ids: string[], market: MarketCode, settings: EngineSettings): Promise<{ picks: Pick[]; checkedAt: string }> {
+  if (!marketplaceConfigured(market)) throw new ServiceError("not_configured", `No store for ${market}`);
+  const { products, fetchedAt } = await lookUpMarketplace(ids, market, settings);
+  const picks = products
+    .filter((product) => product.inStock)
+    .map((product) => toPick(product, verifiedDiscount(product), product.promotion ? "flash" : null, []));
+  return { picks, checkedAt: fetchedAt };
 }
 
 const anything: Criteria = {

@@ -125,4 +125,19 @@ describe("Amazon adapter", () => {
     await expect(search()).rejects.toMatchObject({ code: "not_configured" });
     expect(calls).toHaveLength(0);
   });
+
+  it("looks up saved products ten at a time, under either documented name, and reuses recent answers", async () => {
+    const ids = Array.from({ length: 12 }, (_, index) => `B${String(index).padStart(9, "0")}`);
+    answer(
+      () => Response.json({ itemsResult: { items: ids.slice(0, 10).reverse().map((id) => item(id)) } }),
+      () => Response.json({ itemResults: { items: [item(ids[10]!)] }, errors: [{ code: "ItemNotAccessible" }] }),
+    );
+    const { lookUpMarketplace } = await import("../marketplaces");
+    const first = await lookUpMarketplace(ids, "IT", settings);
+    expect(first.products.map((product) => product.id)).toEqual(ids.slice(0, 11));
+    const lookups = () => calls.filter((call) => call.url.endsWith("/getItems"));
+    expect(lookups().map((call) => JSON.parse(call.init.body as string).itemIds.length)).toEqual([10, 2]);
+    await lookUpMarketplace(ids, "IT", settings);
+    expect(lookups()).toHaveLength(2);
+  });
 });

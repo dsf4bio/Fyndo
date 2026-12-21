@@ -7,7 +7,7 @@ export const en: Ui = {
     description: "Write what you need, budget included. FYNDO compares prices and discounts on Amazon and suggests a few deals, with the reason for each choice.",
   },
   tagline: "Find what you want. Pay less.",
-  nav: { label: "Main", home: "Home", search: "Search", searchLong: "Search products", deals: "Deals", how: "How it works", guides: "Guides", info: "Info", language: "Language" },
+  nav: { label: "Main", home: "Home", search: "Search", searchLong: "Search products", deals: "Deals", list: "My list", how: "How it works", guides: "Guides", info: "Info", language: "Language" },
   skip: "Skip to content",
   footer: {
     associate: "As an Amazon Associate I earn from qualifying purchases.",
@@ -88,6 +88,19 @@ export const en: Ui = {
     retry: "Try again",
     nothingTitle: "We found no deal worth recommending",
     nothingText: "Try a higher maximum price, remove a feature or use different words.",
+  },
+  list: {
+    title: "My list",
+    lead: "The products you saved, with current prices on Amazon. The list stays on this device.",
+    save: "Save to list",
+    remove: "Remove from list",
+    count: (count) => (count === 1 ? "1 saved product" : `${count} saved products`),
+    full: (max) => `Your list is full: it holds ${max} products. Remove one to add this.`,
+    loading: "Reading current prices…",
+    emptyTitle: "Your list is empty",
+    emptyText: "Tap the heart next to a product to find it here. No account needed.",
+    gone: (count) => (count === 1 ? "1 saved product is not available right now." : `${count} saved products are not available right now.`),
+    removeGone: "Remove from list",
   },
   product: {
     firstChoice: "Top pick",

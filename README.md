@@ -28,7 +28,14 @@ npm run build
 
 1. Ottenere l'accesso alla Creators API e compilare le variabili `AMAZON_IT_*`.
 2. Impostare `ANTHROPIC_API_KEY`.
-3. Creare il progetto Supabase, eseguire `supabase/migrations/0001_init.sql` e impostare `SUPABASE_*`. Senza database, limiti e cache non sono condivisi tra le istanze.
+3. Impostare un limite di spesa mensile nella Console di Anthropic.
 4. Compilare `COMPANY_*` e `SITE_URL`.
 5. Far rivedere le pagine legali.
 6. Provare ricerche reali: i test usano risposte costruite sulla documentazione, non l'API vera.
+
+## Facoltativi
+
+Il sito funziona senza database e senza account. Prima di attivare uno di questi servizi, aggiungerlo alla Privacy Policy nelle tre lingue.
+
+- **Supabase** (`SUPABASE_*`, con `supabase/migrations/0001_init.sql`): condivide limiti e cache tra i server. Senza, ogni server conta per conto suo e i limiti sono meno precisi.
+- **Sentry** (`SENTRY_DSN`): raccoglie gli errori del server.

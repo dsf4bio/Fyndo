@@ -52,8 +52,12 @@ const itemSchema = z.object({
     .catch(null),
 });
 
+const itemList = z.object({ items: z.array(z.unknown()).nullish() }).nullish();
 const payloadSchema = z.object({
-  searchResult: z.object({ items: z.array(z.unknown()).nullish() }).nullish(),
+  searchResult: itemList,
+  // Amazon's own pages disagree on the name getItems uses, so both are read.
+  itemsResult: itemList,
+  itemResults: itemList,
   errors: z.array(z.unknown()).nullish(),
 });
 
@@ -67,11 +71,11 @@ const BASIS: Record<string, "was" | "lowest" | "list"> = {
 /** Turns an Amazon answer into products. Items without a usable new, one-off offer are dropped. */
 export function readProducts(
   payload: unknown,
-  context: { host: string; currency: string; ratingFilter: number },
+  context: { host: string; currency: string; ratingFilter: number | null },
 ): Product[] {
-  const { searchResult, errors } = payloadSchema.parse(payload);
+  const { searchResult, itemsResult, itemResults, errors } = payloadSchema.parse(payload);
   if (errors?.length) log("warn", "amazon.partial", { errors: errors.length });
-  const items = searchResult?.items ?? [];
+  const items = (searchResult ?? itemsResult ?? itemResults)?.items ?? [];
   const products = items.flatMap((raw) => readItem(raw, context) ?? []);
   if (products.length < items.length) {
     log("info", "amazon.unusable_items", { dropped: items.length - products.length, received: items.length });
@@ -79,7 +83,7 @@ export function readProducts(
   return products;
 }
 
-function readItem(raw: unknown, context: { host: string; currency: string; ratingFilter: number }): Product | null {
+function readItem(raw: unknown, context: { host: string; currency: string; ratingFilter: number | null }): Product | null {
   const item = itemSchema.safeParse(raw).data;
   if (!item || new URL(item.detailPageURL).hostname !== context.host) return null;
 

@@ -1,13 +1,13 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { markets, type EngineSettings, type MarketCode } from "@/config/markets";
-import { amazonConfigured, searchAmazon } from "./amazon/client";
+import { amazonConfigured, lookUpAmazon, searchAmazon } from "./amazon/client";
 import type { MarketplaceQuery, Product } from "./engine/types";
 import { getCached, setCached } from "./store";
 
-/** To add a marketplace: write an adapter with these two functions and name it in config/markets.ts. */
+/** To add a marketplace: write an adapter with these three functions and name it in config/markets.ts. */
 const adapters = {
-  amazon: { search: searchAmazon, configured: amazonConfigured },
+  amazon: { search: searchAmazon, lookUp: lookUpAmazon, configured: amazonConfigured },
 };
 
 export interface Listing {
@@ -47,4 +47,30 @@ export async function searchMarketplace(
   } finally {
     inFlight.delete(key);
   }
+}
+
+/** Reads known products, asking the store only for those not read recently. Keeps the order of the codes. */
+export async function lookUpMarketplace(ids: string[], market: MarketCode, settings: EngineSettings): Promise<Listing> {
+  const key = (id: string) => `product:v1:${market}:${id}`;
+  // A product the store no longer sells is remembered as null, so that it is not asked for every time.
+  type Entry = { product: Product | null; fetchedAt: string };
+  const entries = new Map<string, Entry>();
+  await Promise.all(ids.map(async (id) => {
+    const cached = await getCached<Entry>(key(id));
+    if (cached) entries.set(id, cached);
+  }));
+  const missing = ids.filter((id) => !entries.has(id));
+  if (missing.length) {
+    const products = await adapters[markets[market].marketplace].lookUp(missing, market, settings);
+    const fetchedAt = new Date().toISOString();
+    await Promise.all(missing.map((id) => {
+      const entry = { product: products.find((product) => product.id === id) ?? null, fetchedAt };
+      entries.set(id, entry);
+      return setCached(key(id), entry, settings.offerCacheSeconds);
+    }));
+  }
+  return {
+    products: ids.flatMap((id) => entries.get(id)?.product ?? []),
+    fetchedAt: [...entries.values()].map((entry) => entry.fetchedAt).sort()[0]!,
+  };
 }

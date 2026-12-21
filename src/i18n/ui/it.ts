@@ -5,7 +5,7 @@ export const it = {
     description: "Scrivi cosa ti serve, anche con il budget. FYNDO confronta prezzi e sconti su Amazon e ti propone poche offerte, con il motivo di ogni scelta.",
   },
   tagline: "Trova quello che vuoi. Paga meno.",
-  nav: { label: "Principale", home: "Home", search: "Cerca", searchLong: "Cerca prodotti", deals: "Offerte", how: "Come funziona", guides: "Guide", info: "Info", language: "Lingua" },
+  nav: { label: "Principale", home: "Home", search: "Cerca", searchLong: "Cerca prodotti", deals: "Offerte", list: "La mia lista", how: "Come funziona", guides: "Guide", info: "Info", language: "Lingua" },
   skip: "Vai al contenuto",
   footer: {
     associate: "In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.",
@@ -87,6 +87,19 @@ export const it = {
     retry: "Riprova",
     nothingTitle: "Non abbiamo trovato un'offerta da consigliarti",
     nothingText: "Prova ad alzare il prezzo massimo, a togliere una caratteristica o a usare parole diverse.",
+  },
+  list: {
+    title: "La mia lista",
+    lead: "I prodotti che hai salvato, con i prezzi attuali su Amazon. La lista resta su questo dispositivo.",
+    save: "Salva nella lista",
+    remove: "Togli dalla lista",
+    count: (count: number) => (count === 1 ? "1 prodotto salvato" : `${count} prodotti salvati`),
+    full: (max: number) => `La lista è piena: può contenere ${max} prodotti. Togline uno per aggiungere questo.`,
+    loading: "Leggiamo i prezzi aggiornati…",
+    emptyTitle: "La lista è vuota",
+    emptyText: "Tocca il cuore accanto a un prodotto per ritrovarlo qui. Non serve un account.",
+    gone: (count: number) => (count === 1 ? "1 prodotto salvato non è disponibile in questo momento." : `${count} prodotti salvati non sono disponibili in questo momento.`),
+    removeGone: "Togli dalla lista",
   },
   product: {
     firstChoice: "Prima scelta",

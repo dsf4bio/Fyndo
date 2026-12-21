@@ -184,7 +184,7 @@ function Message({ title, children }: { title: string; children: React.ReactNode
 
 const canRetry: SearchErrorCode[] = ["busy", "unavailable", "too_many"];
 
-function Failure({ lang, code, retry }: { lang: Lang; code: SearchErrorCode; retry: () => void }) {
+export function Failure({ lang, code, retry }: { lang: Lang; code: SearchErrorCode; retry: () => void }) {
   const message = ui[lang].errors[code];
   return (
     <Message title={message.title}>

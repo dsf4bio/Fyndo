@@ -51,17 +51,18 @@ export const en: PagesCopy = {
         <CompanyDetails lang="en" />
         <h2>What data we process</h2>
         <ul>
-          <li><strong>Search text.</strong> We need it to find products. We do not link it to your identity and do not keep the text in our database. We keep the criteria derived from it for about 24 hours, so as not to repeat the same analysis. Do not write personal data in a search.</li>
-          <li><strong>IP address.</strong> It is needed to run the site and limit abuse. To count searches we use an irreversibly hashed version that changes every day.</li>
+          <li><strong>Search text.</strong> We need it to find products. We do not link it to your identity and do not store it in an archive. The criteria derived from it stay in the server&apos;s temporary memory for 24 hours at most, so as not to repeat the same analysis. Do not write personal data in a search.</li>
+          <li><strong>Your list.</strong> The codes of the products you save with the heart stay in your browser. When you open the list, our server receives them to ask Amazon for current prices. We do not link them to you or keep them as a list.</li>
+          <li><strong>IP address.</strong> It is needed to run the site and limit abuse. To count requests we keep an irreversibly hashed version in temporary memory, which changes every day.</li>
           <li><strong>Technical error data.</strong> We use it to fix faults. We leave out the search text.</li>
         </ul>
         <h2>Legal basis</h2>
-        <p>We process the search text to provide the service you request (Art. 6(1)(b) GDPR). We process the other data for our legitimate interest in the security and operation of the site (Art. 6(1)(f) GDPR).</p>
+        <p>We process the search text and the codes in your list to provide the service you request (Art. 6(1)(b) GDPR). We process the other data for our legitimate interest in the security and operation of the site (Art. 6(1)(f) GDPR).</p>
         <h2>Who receives the data</h2>
         <ul>
           <li><strong>Anthropic</strong>, the provider of the Claude AI, receives the search text to interpret it on our behalf.</li>
-          <li><strong>Amazon</strong> receives the search criteria from our server. Product images load from Amazon&apos;s servers, so Amazon receives your IP address. When you open a link, Amazon&apos;s privacy notice applies.</li>
-          <li>Our <strong>hosting, database and error monitoring</strong> providers process data on our behalf.</li>
+          <li><strong>Amazon</strong> receives the search criteria and the codes of saved products from our server. Product images load from Amazon&apos;s servers, so Amazon receives your IP address. When you open a link, Amazon&apos;s privacy notice applies.</li>
+          <li><strong>Vercel</strong>, our hosting provider, processes data on our behalf.</li>
         </ul>
         <p>Some providers may process data outside the European Economic Area, under the safeguards set out in Articles 44 and following of the GDPR.</p>
         <h2>Your rights</h2>
@@ -71,11 +72,13 @@ export const en: PagesCopy = {
   },
   cookie: {
     title: "Cookie Policy",
-    description: "FYNDO sets no cookies and uses no tracking tools. What happens when you open a link to Amazon.",
+    description: "FYNDO sets no cookies and uses no tracking tools. How your list works and what happens when you open a link to Amazon.",
     body: (
       <>
         <p className="text-lg">FYNDO sets no cookies and uses no tracking tools.</p>
         <p>That is why you see no consent banner. If we ever introduce non-essential cookies, we will ask for your consent first.</p>
+        <h2>Your list</h2>
+        <p>When you tap the heart, your browser saves the product code in its local storage. It is used only to show you the list you made. It stays on your device until you remove the products or clear the site data in your browser.</p>
         <h2>When you go to Amazon</h2>
         <p>A product link takes you to Amazon, which uses its own cookies, including those that attribute the purchase to FYNDO. You can manage them in the settings of Amazon and of your browser.</p>
       </>

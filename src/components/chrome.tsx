@@ -1,3 +1,4 @@
+import { Heart } from "lucide-react";
 import Link from "next/link";
 import { company } from "@/config/site";
 import { guidePath, guides } from "@/content/guides";
@@ -5,6 +6,7 @@ import { ui } from "@/i18n";
 import { href, type Lang } from "@/i18n/config";
 import { LanguagePicker } from "./language-picker";
 import { Logo } from "./logo";
+import { SavedCount } from "./save-button";
 
 export const container = "mx-auto w-full max-w-[70rem] px-5 sm:px-8";
 
@@ -21,13 +23,18 @@ export function Header({ lang }: { lang: Lang }) {
       <Link href={href(lang, "home")} className="mr-auto py-2 text-[1.75rem]">
         <Logo />
       </Link>
-      <nav aria-label={nav.label} className="max-md:hidden">
+      <nav aria-label={nav.label} className="whitespace-nowrap max-lg:hidden">
         <ul className="flex gap-8 font-medium">
           {items.map(([path, label]) => (
             <li key={path}>
               <Link href={path} className="py-3 transition-colors hover:text-brand">{label}</Link>
             </li>
           ))}
+          <li>
+            <Link href={href(lang, "list")} className="flex items-center gap-1.5 transition-colors hover:text-brand">
+              <Heart aria-hidden className="size-5" /> {nav.list} <SavedCount lang={lang} className="" />
+            </Link>
+          </li>
         </ul>
       </nav>
       <LanguagePicker lang={lang} label={nav.language} />

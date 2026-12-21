@@ -51,17 +51,18 @@ export const es: PagesCopy = {
         <CompanyDetails lang="es" />
         <h2>Qué datos tratamos</h2>
         <ul>
-          <li><strong>Texto de la búsqueda.</strong> Sirve para encontrar los productos. No lo vinculamos a tu identidad ni guardamos el texto en nuestra base de datos. Conservamos durante unas 24 horas los criterios obtenidos, para no repetir el mismo análisis. No escribas datos personales en la búsqueda.</li>
-          <li><strong>Dirección IP.</strong> Sirve para que el sitio funcione y para limitar los abusos. Para contar las búsquedas usamos una versión cifrada de forma irreversible, que cambia cada día.</li>
+          <li><strong>Texto de la búsqueda.</strong> Sirve para encontrar los productos. No lo vinculamos a tu identidad ni lo guardamos en un archivo. Los criterios obtenidos permanecen en la memoria temporal del servidor durante 24 horas como máximo, para no repetir el mismo análisis. No escribas datos personales en la búsqueda.</li>
+          <li><strong>Tu lista.</strong> Los códigos de los productos que guardas con el corazón se quedan en tu navegador. Cuando abres la lista, nuestro servidor los recibe para pedir a Amazon los precios actuales. No los vinculamos a ti ni los conservamos como lista.</li>
+          <li><strong>Dirección IP.</strong> Sirve para que el sitio funcione y para limitar los abusos. Para contar las peticiones mantenemos en la memoria temporal una versión cifrada de forma irreversible, que cambia cada día.</li>
           <li><strong>Datos técnicos sobre errores.</strong> Sirven para corregir fallos. Excluimos el texto de la búsqueda.</li>
         </ul>
         <h2>Base jurídica</h2>
-        <p>Tratamos el texto de la búsqueda para prestar el servicio que pides (art. 6.1.b RGPD). Tratamos los demás datos por el interés legítimo en la seguridad y el funcionamiento del sitio (art. 6.1.f RGPD).</p>
+        <p>Tratamos el texto de la búsqueda y los códigos de tu lista para prestar el servicio que pides (art. 6.1.b RGPD). Tratamos los demás datos por el interés legítimo en la seguridad y el funcionamiento del sitio (art. 6.1.f RGPD).</p>
         <h2>Quién recibe los datos</h2>
         <ul>
           <li><strong>Anthropic</strong>, el proveedor de la inteligencia artificial Claude, recibe el texto de la búsqueda para interpretarlo por nuestra cuenta.</li>
-          <li><strong>Amazon</strong> recibe de nuestro servidor los criterios de búsqueda. Las imágenes de los productos se cargan desde los servidores de Amazon, que por tanto recibe tu dirección IP. Cuando abres un enlace se aplica la política de Amazon.</li>
-          <li>Los proveedores de <strong>alojamiento, base de datos y control de errores</strong> tratan los datos por nuestra cuenta.</li>
+          <li><strong>Amazon</strong> recibe de nuestro servidor los criterios de búsqueda y los códigos de los productos guardados. Las imágenes de los productos se cargan desde los servidores de Amazon, que por tanto recibe tu dirección IP. Cuando abres un enlace se aplica la política de Amazon.</li>
+          <li><strong>Vercel</strong>, el proveedor de alojamiento, trata los datos por nuestra cuenta.</li>
         </ul>
         <p>Algunos proveedores pueden tratar datos fuera del Espacio Económico Europeo, con las garantías previstas en los artículos 44 y siguientes del RGPD.</p>
         <h2>Tus derechos</h2>
@@ -71,11 +72,13 @@ export const es: PagesCopy = {
   },
   cookie: {
     title: "Política de cookies",
-    description: "FYNDO no instala cookies ni usa herramientas de seguimiento. Qué ocurre cuando abres un enlace a Amazon.",
+    description: "FYNDO no instala cookies ni usa herramientas de seguimiento. Cómo funciona tu lista y qué ocurre cuando abres un enlace a Amazon.",
     body: (
       <>
         <p className="text-lg">FYNDO no instala cookies ni usa herramientas de seguimiento.</p>
         <p>Por eso no ves un aviso de consentimiento. Si en el futuro añadimos cookies no necesarias, antes pediremos tu consentimiento.</p>
+        <h2>Tu lista</h2>
+        <p>Cuando tocas el corazón, tu navegador guarda el código del producto en su almacenamiento local (<em>local storage</em>). Solo sirve para mostrarte la lista que has creado. Permanece en el dispositivo hasta que quitas los productos o borras los datos del sitio en el navegador.</p>
         <h2>Cuando pasas a Amazon</h2>
         <p>El enlace de un producto te lleva a Amazon, que usa sus propias cookies, incluidas las que atribuyen la compra a FYNDO. Puedes gestionarlas en los ajustes de Amazon y de tu navegador.</p>
       </>
