@@ -1,0 +1,101 @@
+import { CompanyDetails } from "@/components/company-details";
+import type { PagesCopy } from "./index";
+
+const italianPrevails = <p>This is a translation. If it differs from the Italian version, the Italian version applies.</p>;
+
+export const en: PagesCopy = {
+  how: {
+    title: "How it works",
+    description: "Describe what you need: FYNDO reads your request and shows you the deals that suit you best.",
+    body: (
+      <>
+        <p className="text-lg">Write what you need as you would say it to a person. FYNDO does the rest.</p>
+        <h2>Describe the product</h2>
+        <p>Say what you need, how much you want to spend and which features matter. An artificial intelligence model turns your sentence into a precise search.</p>
+        <h2>We search and compare</h2>
+        <p>We read prices, discounts and features from Amazon. What counts first is how well a product matches your request, then its value: discount, price, features, ratings and promotions. Commissions do not affect the order.</p>
+        <h2>You choose</h2>
+        <p>You get a few products, each with the reason we suggest it. You buy on Amazon.</p>
+        <h2>The shop is Amazon.it</h2>
+        <p>FYNDO currently searches the Italian Amazon shop, so product names and descriptions are in Italian. Check delivery to your country before you order.</p>
+        <h2>What “Unusual price” means</h2>
+        <p>The product costs far less than similar ones. It may be a bargain or a mistake. The seller can correct the price or cancel the order.</p>
+      </>
+    ),
+  },
+  affiliation: {
+    title: "Affiliate programme",
+    body: (
+      <>
+        <p className="text-lg font-medium">As an Amazon Associate I earn from qualifying purchases.</p>
+        <h2>How FYNDO earns money</h2>
+        <p>Product links lead to Amazon and contain a code that identifies us. If you buy after opening a link, Amazon may pay us a commission. The price you pay does not change.</p>
+        <h2>How this affects the results</h2>
+        <p>It does not. Commissions are not among the criteria we use to choose and order products.</p>
+        <h2>Our relationship with Amazon</h2>
+        <p>FYNDO is an independent service. It is not run, sponsored or endorsed by Amazon. Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates. Purchase, delivery, returns and warranty are handled by Amazon or the seller.</p>
+        <h2>Prices and availability</h2>
+        <p>Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon.it at the time of purchase will apply to the purchase.</p>
+      </>
+    ),
+  },
+  privacy: {
+    title: "Privacy Policy",
+    body: (
+      <>
+        <p className="text-lg">FYNDO needs no account and does not build visitor profiles.</p>
+        {italianPrevails}
+        <h2>Data controller</h2>
+        <CompanyDetails lang="en" />
+        <h2>What data we process</h2>
+        <ul>
+          <li><strong>Search text.</strong> We need it to find products. We do not link it to your identity and do not keep the text in our database. We keep the criteria derived from it for about 24 hours, so as not to repeat the same analysis. Do not write personal data in a search.</li>
+          <li><strong>IP address.</strong> It is needed to run the site and limit abuse. To count searches we use an irreversibly hashed version that changes every day.</li>
+          <li><strong>Technical error data.</strong> We use it to fix faults. We leave out the search text.</li>
+        </ul>
+        <h2>Legal basis</h2>
+        <p>We process the search text to provide the service you request (Art. 6(1)(b) GDPR). We process the other data for our legitimate interest in the security and operation of the site (Art. 6(1)(f) GDPR).</p>
+        <h2>Who receives the data</h2>
+        <ul>
+          <li><strong>OpenAI</strong> receives the search text to interpret it.</li>
+          <li><strong>Amazon</strong> receives the search criteria from our server. Product images load from Amazon&apos;s servers, so Amazon receives your IP address. When you open a link, Amazon&apos;s privacy notice applies.</li>
+          <li>Our <strong>hosting, database and error monitoring</strong> providers process data on our behalf.</li>
+        </ul>
+        <p>Some providers may process data outside the European Economic Area, under the safeguards set out in Articles 44 and following of the GDPR.</p>
+        <h2>Your rights</h2>
+        <p>You can ask for access, rectification, erasure, restriction and portability of your data, or object to processing, by writing to the controller. You can also complain to the Italian data protection authority (Garante) or to the authority of your own country.</p>
+      </>
+    ),
+  },
+  cookie: {
+    title: "Cookie Policy",
+    body: (
+      <>
+        <p className="text-lg">FYNDO sets no cookies and uses no tracking tools.</p>
+        <p>That is why you see no consent banner. If we ever introduce non-essential cookies, we will ask for your consent first.</p>
+        <h2>When you go to Amazon</h2>
+        <p>A product link takes you to Amazon, which uses its own cookies, including those that attribute the purchase to FYNDO. You can manage them in the settings of Amazon and of your browser.</p>
+      </>
+    ),
+  },
+  terms: {
+    title: "Terms of use",
+    body: (
+      <>
+        {italianPrevails}
+        <h2>Who provides the service</h2>
+        <CompanyDetails lang="en" />
+        <h2>What FYNDO does</h2>
+        <p>FYNDO is a free service that searches and selects products sold on Amazon. It does not sell products and is not a party to the purchase contract, which you make with Amazon or the seller.</p>
+        <h2>Prices and product information</h2>
+        <p>The information comes from Amazon and can change at any time. The price, availability and description shown on Amazon when you buy always apply. Before you order, check that the product has the features you need.</p>
+        <h2>Unusual prices</h2>
+        <p>The label “Unusual price” marks a very low price. It does not guarantee that the seller will honour it or that the order will be fulfilled.</p>
+        <h2>Fair use</h2>
+        <p>You may not query the service with automated tools, bypass its limits or systematically extract its content.</p>
+        <h2>Governing law</h2>
+        <p>Italian law applies. The rights that the law gives to consumers remain valid.</p>
+      </>
+    ),
+  },
+};

@@ -1,0 +1,101 @@
+import { CompanyDetails } from "@/components/company-details";
+import type { PagesCopy } from "./index";
+
+const italianPrevails = <p>Este texto es una traducción. Si difiere de la versión italiana, se aplica la versión italiana.</p>;
+
+export const es: PagesCopy = {
+  how: {
+    title: "Cómo funciona",
+    description: "Describe lo que buscas: FYNDO lee tu petición y te muestra las ofertas más adecuadas.",
+    body: (
+      <>
+        <p className="text-lg">Escribe lo que buscas como se lo dirías a una persona. FYNDO se ocupa del resto.</p>
+        <h2>Describe el producto</h2>
+        <p>Indica qué necesitas, cuánto quieres gastar y qué características te importan. Un modelo de inteligencia artificial convierte la frase en una búsqueda precisa.</p>
+        <h2>Nosotros buscamos y comparamos</h2>
+        <p>Leemos precios, descuentos y características de Amazon. Primero cuenta cuánto se ajusta el producto a tu petición y después su valor: descuento, precio, características, valoraciones y promociones. Las comisiones no influyen en el orden.</p>
+        <h2>Tú eliges</h2>
+        <p>Recibes pocos productos, cada uno con el motivo por el que te lo proponemos. La compra se hace en Amazon.</p>
+        <h2>La tienda es Amazon.it</h2>
+        <p>Por ahora FYNDO busca en la tienda italiana de Amazon, así que los nombres y las descripciones están en italiano. Comprueba el envío a tu país antes de comprar.</p>
+        <h2>Qué significa “Precio inusual”</h2>
+        <p>El producto cuesta mucho menos que otros similares. Puede ser una ganga o un error. El vendedor puede corregir el precio o cancelar el pedido.</p>
+      </>
+    ),
+  },
+  affiliation: {
+    title: "Programa de afiliación",
+    body: (
+      <>
+        <p className="text-lg font-medium">En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+        <h2>Cómo gana dinero FYNDO</h2>
+        <p>Los enlaces a los productos llevan a Amazon y contienen un código que nos identifica. Si compras después de abrir un enlace, Amazon puede pagarnos una comisión. El precio que pagas no cambia.</p>
+        <h2>Cómo afecta a los resultados</h2>
+        <p>No afecta. Las comisiones no forman parte de los criterios con los que elegimos y ordenamos los productos.</p>
+        <h2>Nuestra relación con Amazon</h2>
+        <p>FYNDO es un servicio independiente. Amazon no lo gestiona, patrocina ni aprueba. Amazon y el logotipo de Amazon son marcas de Amazon.com, Inc. o de sus filiales. Amazon o el vendedor gestionan la compra, el envío, las devoluciones y la garantía.</p>
+        <h2>Precios y disponibilidad</h2>
+        <p>Los precios y la disponibilidad de los productos son exactos en la fecha/hora indicada y están sujetos a cambios. La información de precio o disponibilidad que aparezca en Amazon.it en el momento de la compra será la que se aplique.</p>
+      </>
+    ),
+  },
+  privacy: {
+    title: "Política de privacidad",
+    body: (
+      <>
+        <p className="text-lg">FYNDO no exige una cuenta ni crea perfiles de los visitantes.</p>
+        {italianPrevails}
+        <h2>Responsable del tratamiento</h2>
+        <CompanyDetails lang="es" />
+        <h2>Qué datos tratamos</h2>
+        <ul>
+          <li><strong>Texto de la búsqueda.</strong> Sirve para encontrar los productos. No lo vinculamos a tu identidad ni guardamos el texto en nuestra base de datos. Conservamos durante unas 24 horas los criterios obtenidos, para no repetir el mismo análisis. No escribas datos personales en la búsqueda.</li>
+          <li><strong>Dirección IP.</strong> Sirve para que el sitio funcione y para limitar los abusos. Para contar las búsquedas usamos una versión cifrada de forma irreversible, que cambia cada día.</li>
+          <li><strong>Datos técnicos sobre errores.</strong> Sirven para corregir fallos. Excluimos el texto de la búsqueda.</li>
+        </ul>
+        <h2>Base jurídica</h2>
+        <p>Tratamos el texto de la búsqueda para prestar el servicio que pides (art. 6.1.b RGPD). Tratamos los demás datos por el interés legítimo en la seguridad y el funcionamiento del sitio (art. 6.1.f RGPD).</p>
+        <h2>Quién recibe los datos</h2>
+        <ul>
+          <li><strong>OpenAI</strong> recibe el texto de la búsqueda para interpretarlo.</li>
+          <li><strong>Amazon</strong> recibe de nuestro servidor los criterios de búsqueda. Las imágenes de los productos se cargan desde los servidores de Amazon, que por tanto recibe tu dirección IP. Cuando abres un enlace se aplica la política de Amazon.</li>
+          <li>Los proveedores de <strong>alojamiento, base de datos y control de errores</strong> tratan los datos por nuestra cuenta.</li>
+        </ul>
+        <p>Algunos proveedores pueden tratar datos fuera del Espacio Económico Europeo, con las garantías previstas en los artículos 44 y siguientes del RGPD.</p>
+        <h2>Tus derechos</h2>
+        <p>Puedes solicitar el acceso, la rectificación, la supresión, la limitación y la portabilidad de tus datos, u oponerte al tratamiento, escribiendo al responsable. También puedes reclamar ante la autoridad italiana de protección de datos (Garante) o ante la de tu país.</p>
+      </>
+    ),
+  },
+  cookie: {
+    title: "Política de cookies",
+    body: (
+      <>
+        <p className="text-lg">FYNDO no instala cookies ni usa herramientas de seguimiento.</p>
+        <p>Por eso no ves un aviso de consentimiento. Si en el futuro añadimos cookies no necesarias, antes pediremos tu consentimiento.</p>
+        <h2>Cuando pasas a Amazon</h2>
+        <p>El enlace de un producto te lleva a Amazon, que usa sus propias cookies, incluidas las que atribuyen la compra a FYNDO. Puedes gestionarlas en los ajustes de Amazon y de tu navegador.</p>
+      </>
+    ),
+  },
+  terms: {
+    title: "Condiciones de uso",
+    body: (
+      <>
+        {italianPrevails}
+        <h2>Quién presta el servicio</h2>
+        <CompanyDetails lang="es" />
+        <h2>Qué hace FYNDO</h2>
+        <p>FYNDO es un servicio gratuito que busca y selecciona productos a la venta en Amazon. No vende productos ni es parte del contrato de compra, que celebras con Amazon o con el vendedor.</p>
+        <h2>Precios e información de los productos</h2>
+        <p>La información procede de Amazon y puede cambiar en cualquier momento. Siempre se aplican el precio, la disponibilidad y la descripción que muestra Amazon cuando compras. Antes de hacer el pedido, comprueba que el producto tiene las características que necesitas.</p>
+        <h2>Precios inusuales</h2>
+        <p>La etiqueta “Precio inusual” señala un precio muy bajo. No garantiza que el vendedor lo mantenga ni que el pedido se sirva.</p>
+        <h2>Uso correcto</h2>
+        <p>No está permitido consultar el servicio con herramientas automáticas, eludir sus límites ni extraer sistemáticamente sus contenidos.</p>
+        <h2>Ley aplicable</h2>
+        <p>Se aplica la ley italiana. Siguen siendo válidos los derechos que la ley reconoce a los consumidores.</p>
+      </>
+    ),
+  },
+};

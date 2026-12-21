@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { defaultMarket, markets, type MarketCode } from "@/config/markets";
+import { defaultLang, langs } from "@/i18n/config";
 import { MAX_QUERY_LENGTH, type SearchEvent } from "@/lib/search-events";
 import { runSearch } from "@/server/engine/search";
 import { ServiceError } from "@/server/errors";
@@ -12,6 +13,7 @@ export const maxDuration = 60;
 
 const bodySchema = z.object({
   query: z.string().trim().min(2).max(MAX_QUERY_LENGTH),
+  lang: z.enum(langs).default(defaultLang),
   market: z.enum(Object.keys(markets) as [MarketCode, ...MarketCode[]]).default(defaultMarket),
   skipClarification: z.boolean().default(false),
   filters: z

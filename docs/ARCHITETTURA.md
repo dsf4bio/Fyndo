@@ -9,7 +9,7 @@ Un'unica applicazione Next.js. Il browser parla solo con `/api/search`. Le crede
 | Strato | Dove | Responsabilità |
 |---|---|---|
 | Interfaccia | `src/app`, `src/components` | Pagine, design system, lettura degli eventi di ricerca |
-| Testi del motore | `src/i18n/it.ts` | Traduce in italiano i codici restituiti dal motore |
+| Lingue | `src/i18n` | Indirizzi, testi e formati in italiano, inglese e spagnolo |
 | Interpretazione AI | `src/server/ai` | Dal testo dell'utente a criteri validati. Non vede mai dati di prodotto |
 | Marketplace | `src/server/marketplaces.ts`, `src/server/amazon` | Ricerca, cache, quote, retry, validazione delle risposte |
 | Motore | `src/server/engine` | Filtri, sconti, ranking, motivazioni. Funzioni pure e testate |
@@ -68,6 +68,10 @@ Le modifiche valgono entro un minuto. Un valore non valido viene ignorato e segn
 - **Marchio Amazon:** solo il nome scritto. Logo e sorriso non si usano.
 - **Movimento:** solo CSS, disattivato con `prefers-reduced-motion`.
 
+## Lingue
+
+Italiano senza prefisso, inglese su `/en`, spagnolo su `/es`, con indirizzi tradotti e collegati tra loro per i motori di ricerca. La lingua non viene mai cambiata in automatico. L'AI riceve la richiesta in qualsiasi lingua ma produce parole di ricerca in italiano, perché il catalogo è Amazon.it. I nomi dei prodotti restano quindi in italiano.
+
 ## 7. Criticità
 
 | Tema | Stato | Effetto |
@@ -83,6 +87,7 @@ Le modifiche valgono entro un minuto. Un valore non valido viene ignorato e segn
 
 1. Aggiungere il mercato in `src/config/markets.ts` e una riga nella tabella `markets`.
 2. Impostare le variabili `AMAZON_<CODICE>_*`.
-3. Tradurre `src/i18n/it.ts` e i testi delle pagine, poi aggiungere il percorso per lingua.
+3. Se serve una nuova lingua, aggiungerla in `src/i18n/config.ts` e tradurre `ui` e `pages`. TypeScript segnala ogni testo mancante.
+4. Collegare lingua e mercato: oggi tutte le lingue cercano su Amazon.it (`defaultMarket`).
 
 Un altro marketplace richiede un adattatore in `src/server/marketplaces.ts`. Il motore non cambia.

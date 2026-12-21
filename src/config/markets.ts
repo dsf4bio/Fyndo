@@ -87,7 +87,7 @@ export interface Market {
   amazon: { host: string; tokenUrl: string; language: string; searchIndexes: readonly [string, ...string[]] };
 }
 
-/** To open a country: add it here, set its AMAZON_<CODE>_* variables, translate src/i18n. */
+/** To open a country: add it here, set its AMAZON_<CODE>_* variables. Site languages are separate: see src/i18n. */
 export const markets = {
   IT: {
     code: "IT",

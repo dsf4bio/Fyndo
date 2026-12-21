@@ -1,5 +1,8 @@
-/** Editorial guides, written by people. Each one becomes /guide/<slug> and enters the sitemap. */
+import type { Lang } from "@/i18n/config";
+
+/** Editorial guides, written by people. Each one becomes /guide/<slug>, after its language prefix, and enters the sitemap. */
 export interface Guide {
+  lang: Lang;
   slug: string;
   title: string;
   description: string;

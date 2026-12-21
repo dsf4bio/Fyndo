@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { errorText, understoodText } from "@/i18n/it";
+import { defaultMarket, markets } from "@/config/markets";
+import { ui, understoodText } from "@/i18n";
+import { href, type Lang } from "@/i18n/config";
 import type { SearchErrorCode, SearchEvent, SearchFilters, Understood } from "@/lib/search-events";
 import type { Pick } from "@/server/engine/types";
 import { ProductList } from "./product-list";
@@ -37,7 +39,8 @@ async function readEvents(response: Response, onEvent: (event: SearchEvent) => v
 }
 
 /** Runs one search. The page gives it a new key for every request, so state never leaks between searches. */
-export function Results({ query, skipClarification, filters }: { query: string; skipClarification: boolean; filters: SearchFilters }) {
+export function Results({ lang, query, skipClarification, filters }: { lang: Lang; query: string; skipClarification: boolean; filters: SearchFilters }) {
+  const copy = ui[lang].results;
   const { minPrice, maxPrice, searchIndex } = filters;
   const [order, setOrder] = useState<Order>("recommended");
   const [attempt, setAttempt] = useState(0);
@@ -57,7 +60,7 @@ export function Results({ query, skipClarification, filters }: { query: string; 
         const response = await fetch("/api/search", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ query, skipClarification, filters: { minPrice, maxPrice, searchIndex } }),
+          body: JSON.stringify({ query, lang, skipClarification, filters: { minPrice, maxPrice, searchIndex } }),
           signal: abort.signal,
         });
         await readEvents(response, (event) => {
@@ -75,7 +78,7 @@ export function Results({ query, skipClarification, filters }: { query: string; 
       if (!settled) finish({ type: "error", code: "unavailable" });
     })();
     return () => abort.abort();
-  }, [query, skipClarification, minPrice, maxPrice, searchIndex, attempt]);
+  }, [query, lang, skipClarification, minPrice, maxPrice, searchIndex, attempt]);
 
   const retry = () => {
     setProgress(start);
@@ -87,49 +90,47 @@ export function Results({ query, skipClarification, filters }: { query: string; 
     <section aria-live="polite" aria-busy={!outcome}>
       {progress.understood && (
         <p className="mb-5 text-mute">
-          <span className="font-medium text-ink">Hai chiesto:</span> {understoodText(progress.understood, "EUR")}
+          <span className="font-medium text-ink">{copy.asked}</span> {understoodText(lang, progress.understood, markets[defaultMarket].currency)}
         </p>
       )}
-      {!outcome && <Steps {...progress} />}
-      {outcome?.type === "clarify" && <Clarify query={query} {...outcome} />}
-      {outcome?.type === "error" && <Failure code={outcome.code} retry={retry} />}
+      {!outcome && <Steps lang={lang} {...progress} />}
+      {outcome?.type === "clarify" && <Clarify lang={lang} query={query} {...outcome} />}
+      {outcome?.type === "error" && <Failure lang={lang} code={outcome.code} retry={retry} />}
       {outcome?.type === "done" &&
         (outcome.picks.length ? (
           <>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-lg font-bold sm:text-xl tracking-tight">
-                {outcome.picks.length === 1 ? "1 prodotto selezionato" : `${outcome.picks.length} prodotti selezionati`}
+                {copy.count(outcome.picks.length)}
               </h2>
               <label>
-                <span className="sr-only">Ordina per</span>
+                <span className="sr-only">{copy.sort}</span>
                 <select
                   value={order}
                   onChange={(event) => setOrder(event.target.value as Order)}
                   className="min-h-11 rounded-xl border border-brand/40 bg-sky px-3 font-semibold"
                 >
-                  <option value="recommended">Consigliati</option>
-                  <option value="discount">Sconto maggiore</option>
-                  <option value="price">Prezzo più basso</option>
+                  <option value="recommended">{copy.recommended}</option>
+                  <option value="discount">{copy.discount}</option>
+                  <option value="price">{copy.cheapest}</option>
                 </select>
               </label>
             </div>
-            <ProductList picks={sortPicks(outcome.picks, order)} leadId={outcome.picks[0]!.id} checkedAt={outcome.checkedAt} />
+            <ProductList lang={lang} picks={sortPicks(outcome.picks, order)} leadId={outcome.picks[0]!.id} checkedAt={outcome.checkedAt} />
           </>
         ) : (
-          <Nothing />
+          <Nothing lang={lang} />
         ))}
     </section>
   );
 }
 
-function Steps({ stage, found }: Progress) {
+function Steps({ lang, stage, found }: Progress & { lang: Lang }) {
+  const copy = ui[lang].results;
   const steps = [
-    { id: "understand", label: "Leggiamo la richiesta" },
-    { id: "search", label: "Cerchiamo nel catalogo Amazon" },
-    {
-      id: "select",
-      label: found === null ? "Confrontiamo prezzi e sconti" : `Confrontiamo prezzi e sconti di ${found} prodotti`,
-    },
+    { id: "understand", label: copy.stepRead },
+    { id: "search", label: copy.stepSearch },
+    { id: "select", label: copy.stepCompare(found) },
   ];
   const current = steps.findIndex((step) => step.id === stage);
   return (
@@ -143,15 +144,15 @@ function Steps({ stage, found }: Progress) {
             )}
           </svg>
           {step.label}
-          {index < current && <span className="sr-only">: completato</span>}
+          {index < current && <span className="sr-only">: {copy.stepDone}</span>}
         </li>
       ))}
     </ol>
   );
 }
 
-function Clarify({ query, question, options }: { query: string; question: string; options: string[] }) {
-  const href = (text: string, skip = false) => ({ pathname: "/cerca", query: { q: text, ...(skip && { diretta: "1" }) } });
+function Clarify({ lang, query, question, options }: { lang: Lang; query: string; question: string; options: string[] }) {
+  const link = (text: string, skip = false) => ({ pathname: href(lang, "search"), query: { q: text, ...(skip && { direct: "1" }) } });
   return (
     <div className="max-w-2xl">
       <h2 className="text-2xl font-bold tracking-tight">{question}</h2>
@@ -159,7 +160,7 @@ function Clarify({ query, question, options }: { query: string; question: string
         {options.map((option) => (
           <li key={option}>
             <Link
-              href={href(`${query}, ${option}`)}
+              href={link(`${query}, ${option}`)}
               className="inline-flex min-h-12 items-center rounded-xl border border-brand px-5 font-semibold text-brand transition-colors hover:bg-sky"
             >
               {option}
@@ -167,7 +168,7 @@ function Clarify({ query, question, options }: { query: string; question: string
           </li>
         ))}
       </ul>
-      <Link href={href(query, true)} className="link mt-6 inline-block py-2">Cerca comunque</Link>
+      <Link href={link(query, true)} className="link mt-6 inline-block py-2">{ui[lang].results.searchAnyway}</Link>
     </div>
   );
 }
@@ -181,20 +182,23 @@ function Message({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-function Failure({ code, retry }: { code: SearchErrorCode; retry: () => void }) {
-  const message = errorText[code];
+const canRetry: SearchErrorCode[] = ["busy", "unavailable", "too_many"];
+
+function Failure({ lang, code, retry }: { lang: Lang; code: SearchErrorCode; retry: () => void }) {
+  const message = ui[lang].errors[code];
   return (
     <Message title={message.title}>
       <p>{message.text}</p>
-      {message.retry && <button onClick={retry} className="button">Riprova</button>}
+      {canRetry.includes(code) && <button onClick={retry} className="button">{ui[lang].results.retry}</button>}
     </Message>
   );
 }
 
-function Nothing() {
+function Nothing({ lang }: { lang: Lang }) {
+  const { nothingTitle, nothingText } = ui[lang].results;
   return (
-    <Message title="Non abbiamo trovato un'offerta da consigliarti">
-      <p>Prova ad alzare il prezzo massimo, a togliere una caratteristica o a usare parole diverse.</p>
+    <Message title={nothingTitle}>
+      <p>{nothingText}</p>
     </Message>
   );
 }

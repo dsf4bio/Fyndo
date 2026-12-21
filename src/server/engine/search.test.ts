@@ -33,7 +33,7 @@ async function run(filters = { minPrice: null as number | null, maxPrice: null a
   const { runSearch } = await import("./search");
   const events: SearchEvent[] = [];
   const settings = mergeSettings({ limits: { amazonPerSecond: 1000 } });
-  for await (const event of runSearch({ query: "trapano Bosch max 150 euro", market: "IT", skipClarification: false, filters }, settings)) events.push(event);
+  for await (const event of runSearch({ query: "trapano Bosch max 150 euro", lang: "en", market: "IT", skipClarification: false, filters }, settings)) events.push(event);
   return events;
 }
 
@@ -58,6 +58,7 @@ it("goes from a sentence to a verified product, and never sends Amazon data to t
   const toAi = sent.filter((call) => call.url.includes("openai.com"));
   expect(toAi).toHaveLength(1);
   expect(toAi[0]!.body).not.toContain("segreto");
+  expect(toAi[0]!.body).toContain("Lingua dell'interfaccia: inglese");
 });
 
 it("asks when the request is ambiguous, without calling Amazon", async () => {

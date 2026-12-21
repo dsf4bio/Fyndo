@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { defaultLang, href, langs, routes, type Route } from "./src/i18n/config";
 
 const dev = process.env.NODE_ENV === "development";
 
@@ -16,8 +17,28 @@ const csp = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+/** Every public address with the src/app folder that serves it. */
+const addresses = langs.flatMap((lang) =>
+  (Object.keys(routes) as Route[]).map((route) => ({
+    address: href(lang, route),
+    folder: `/${[lang, routes[route].it].filter(Boolean).join("/")}`,
+  })),
+).filter(({ address, folder }) => address !== folder);
+
 export default {
   poweredByHeader: false,
+  async rewrites() {
+    return {
+      beforeFiles: addresses.map(({ address, folder }) => ({ source: address, destination: folder })),
+      // Anything else without a language prefix is Italian.
+      afterFiles: [{ source: `/:path((?!(?:${langs.join("|")}|api|_next)(?:/|$)).*)`, destination: `/${defaultLang}/:path` }],
+      fallback: [],
+    };
+  },
+  // One address per page: the folder names are not public.
+  async redirects() {
+    return addresses.map(({ address, folder }) => ({ source: folder, destination: address, permanent: true }));
+  },
   async headers() {
     return [
       {

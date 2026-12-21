@@ -1,10 +1,13 @@
 import { ImageResponse } from "next/og";
+import { ui } from "@/i18n";
+import { readLang } from "@/lib/page";
 
-export const alt = "FYNDO. Find what you want. Pay less.";
+export const alt = "FYNDO";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage({ params }: { params: Promise<{ lang: string }> }) {
+  const { tagline } = ui[await readLang(params)];
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80, background: "linear-gradient(160deg, #dfe6ff, #ffffff)", color: "#0b1437" }}>
       <div style={{ display: "flex", alignItems: "center", fontSize: 170, letterSpacing: -8, fontWeight: 700 }}>
@@ -14,7 +17,7 @@ export default function OpenGraphImage() {
         </svg>
         FYN<span style={{ color: "#1557e6" }}>DO</span>
       </div>
-      <div style={{ fontSize: 60 }}>Find what you want. Pay less.</div>
+      <div style={{ fontSize: 60 }}>{tagline}</div>
     </div>,
     size,
   );

@@ -1,5 +1,6 @@
 import "server-only";
 import type { EngineSettings, MarketCode } from "@/config/markets";
+import type { Lang } from "@/i18n/config";
 import type { SearchEvent, SearchFilters } from "@/lib/search-events";
 import { interpret, type Intent } from "../ai/intent";
 import { log, reportError } from "../log";
@@ -9,7 +10,7 @@ import type { MarketplaceQuery, Pick } from "./types";
 
 /** The whole search. Each step is announced when it really starts, with the numbers it produced. */
 export async function* runSearch(
-  request: { query: string; market: MarketCode; skipClarification: boolean; filters: SearchFilters },
+  request: { query: string; lang: Lang; market: MarketCode; skipClarification: boolean; filters: SearchFilters },
   settings: EngineSettings,
 ): AsyncGenerator<SearchEvent> {
   const { market } = request;
@@ -23,6 +24,7 @@ export async function* runSearch(
   yield { type: "stage", stage: "understand" };
   const understood = await interpret(
     request.skipClarification ? `${request.query}\n(Non chiedere chiarimenti: usa l'interpretazione più comune.)` : request.query,
+    request.lang,
     market,
     settings,
   );
