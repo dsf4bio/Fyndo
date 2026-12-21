@@ -25,10 +25,7 @@ describe("languages", () => {
     expect(to({ "x-vercel-ip-country": "US", "user-agent": "Googlebot/2.1" })).toBeNull();
   });
 
-  it("has four short phrases for the animated title", () => {
-    for (const lang of langs) {
-      expect(ui[lang].hero.phrases).toHaveLength(4);
-      for (const phrase of ui[lang].hero.phrases) expect(phrase.length).toBeLessThanOrEqual(14);
-    }
+  it("has one benefit for each of the four icons", () => {
+    for (const lang of langs) expect(ui[lang].hero.benefits).toHaveLength(4);
   });
 });

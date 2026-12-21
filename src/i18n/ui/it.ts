@@ -4,7 +4,7 @@ export const it = {
     title: "FYNDO: trova offerte online descrivendo cosa cerchi",
     description: "Scrivi cosa ti serve, anche con il budget. FYNDO confronta prezzi e sconti su Amazon e ti propone poche offerte, con il motivo di ogni scelta.",
   },
-  tagline: "Scrivi cosa ti serve. Paga meno.",
+  tagline: "Acquista meglio, risparmia di più.",
   nav: { label: "Principale", home: "Home", search: "Cerca", searchLong: "Cerca prodotti", deals: "Offerte", list: "La mia lista", how: "Come funziona", guides: "Guide", info: "Info", language: "Lingua" },
   skip: "Vai al contenuto",
   footer: {
@@ -16,12 +16,18 @@ export const it = {
     cookie: "Cookie Policy",
     terms: "Termini di utilizzo",
   },
-  searchBar: { label: "Cosa cerchi?", placeholder: "Aspirapolvere senza fili per animali", button: "Trova l'offerta" },
+  searchBar: { label: "Cosa stai cercando?", placeholder: "Es. Cuffie Bluetooth sotto 50 €", button: "Cerca" },
   hero: {
-    title: "Scrivi cosa ti serve.",
-    /** Shown one after the other. Keep them short: each must fit on one line of a phone. */
-    phrases: ["Paga meno.", "Offerte lampo.", "Prezzi bassi.", "Sconti veri."],
-    subtitle: "Confrontiamo prezzi e sconti su Amazon e ti proponiamo le offerte migliori.",
+    badge: "Acquista meglio, risparmia di più",
+    title: "Prima di acquistare, cerca su FYNDO.",
+    subtitle: "Descrivi quello che cerchi. Troviamo i prodotti più adatti alle tue esigenze e le migliori occasioni disponibili su Amazon.",
+    note: "Meno tempo a cercare. Più attenzione a quanto spendi.",
+    benefits: [
+      { title: "Ricerca intelligente", text: "Trova prodotti descrivendo ciò che desideri." },
+      { title: "Prezzi convenienti", text: "Individua prodotti con prezzi interessanti." },
+      { title: "Sconti verificati", text: "Scopri le riduzioni di prezzo più interessanti." },
+      { title: "Offerte lampo", text: "Non perdere le promozioni a tempo limitato." },
+    ],
     examplesLabel: "Esempi di ricerca",
     examples: ["Portatile per programmare, almeno 16 GB di RAM", "Robot lavapavimenti, massimo 400 euro", "Cuffie Bluetooth con cancellazione del rumore"],
   },
@@ -35,7 +41,6 @@ export const it = {
     Computers: "Informatica",
     ToolsAndHomeImprovement: "Fai da te",
   },
-  advantages: { title: "I nostri vantaggi", items: ["Prezzi sempre aggiornati da Amazon", "Solo sconti verificati", "Risultati selezionati per te"] },
   deals: {
     section: "Offerte del momento",
     seeAll: "Vedi tutte",

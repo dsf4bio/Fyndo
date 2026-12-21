@@ -1,5 +1,5 @@
 import {
-  ArrowRight, CircleCheck, Ellipsis, Gamepad2, Headphones, House, SprayCan, Zap, type LucideIcon,
+  ArrowRight, Ellipsis, Gamepad2, Headphones, House, SprayCan, type LucideIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -11,7 +11,7 @@ import { HeroArt } from "@/components/hero-art";
 import { JsonLd } from "@/components/json-ld";
 import { OfferTile } from "@/components/product-card";
 import { PriceNote } from "@/components/product-list";
-import { RotatingPhrase } from "@/components/rotating-phrase";
+import { RotatingBenefits } from "@/components/rotating-benefits";
 import { SearchBar } from "@/components/search-bar";
 import { defaultMarket } from "@/config/markets";
 import { siteUrl } from "@/config/site";
@@ -37,7 +37,7 @@ const shortcuts: { category: (typeof categories)[number] | null; Icon: LucideIco
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const lang = await readLang(params);
-  const { hero, categories: names, advantages } = ui[lang];
+  const { hero, categories: names } = ui[lang];
   return (
     <>
       <JsonLd
@@ -49,22 +49,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         }}
       />
       <div className="-mt-20 bg-linear-to-b from-[#e6eaff] via-[#eaf1ff] to-paper pt-20">
-        <div className={`${container} pt-4 sm:pt-10`}>
-          <div className="grid grid-cols-[minmax(0,1fr)_7.5rem] items-center gap-x-3 sm:grid-cols-[minmax(0,1fr)_16rem] lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <div>
-              <h1 className="text-[1.8rem] leading-[1.1] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-                {hero.title} <RotatingPhrase phrases={hero.phrases} />
-              </h1>
-              <p className="mt-3 max-w-md text-mute sm:mt-5 sm:text-xl">
-                {hero.subtitle}
-              </p>
-            </div>
-            <HeroArt className="w-full" />
-          </div>
-          <div className="relative mt-5 sm:mt-6">
+        <div className={`${container} max-w-3xl pt-2 text-center sm:pt-6`}>
+          <HeroArt className="mx-auto w-28 sm:w-40" />
+          <p className="mt-3 inline-block rounded-full bg-mint px-3.5 py-1.5 text-sm font-semibold text-save">FYNDO · {hero.badge}</p>
+          <h1 className="mt-4 text-[1.8rem] leading-[1.15] font-extrabold tracking-tight sm:text-5xl">{hero.title}</h1>
+          <p className="mx-auto mt-3 max-w-2xl text-mute sm:mt-4 sm:text-lg">{hero.subtitle}</p>
+          <div className="mt-6 text-left">
+            {/* The field has its own label for screen readers. */}
+            <p aria-hidden className="mb-2 px-1 font-semibold">{ui[lang].searchBar.label}</p>
             <SearchBar lang={lang} />
           </div>
-          <ul aria-label={hero.examplesLabel} className="strip mt-4 flex gap-2 sm:flex-wrap">
+          <p className="mt-3 text-sm text-mute">{hero.note}</p>
+          <ul aria-label={hero.examplesLabel} className="strip mt-4 flex gap-2 text-left sm:flex-wrap sm:justify-center">
             {hero.examples.map((example) => (
               <li key={example} className="shrink-0">
                 <Link
@@ -77,6 +73,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </li>
             ))}
           </ul>
+          <div className="mt-8 border-t border-line pt-6">
+            <RotatingBenefits items={hero.benefits} />
+          </div>
         </div>
       </div>
 
@@ -99,21 +98,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             ))}
           </ul>
         </nav>
-
-        <section className="rounded-3xl bg-mint p-5 sm:p-8">
-          <h2 className="flex items-center gap-2 text-xl font-bold sm:text-2xl">
-            <Zap aria-hidden className="size-6 fill-save text-save" />
-            {advantages.title}
-          </h2>
-          <ul className="mt-4 grid gap-3 md:grid-cols-3">
-            {advantages.items.map((advantage) => (
-              <li key={advantage} className="flex gap-2.5">
-                <CircleCheck aria-hidden className="size-6 shrink-0 fill-save text-mint" />
-                {advantage}
-              </li>
-            ))}
-          </ul>
-        </section>
 
         <Suspense fallback={null}>
           <Deals lang={lang} />
