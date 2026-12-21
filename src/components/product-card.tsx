@@ -1,0 +1,131 @@
+import { ArrowRight, Trophy, Zap } from "lucide-react";
+import {
+  formatPrice, kindLabel, ratingText, reasonText, referenceExplanation, referenceLabel,
+} from "@/i18n/it";
+import type { Pick } from "@/server/engine/types";
+
+function DiscountBadge({ percent }: { percent: number }) {
+  return (
+    <span className="inline-flex h-7 items-center rounded-lg bg-save px-2.5 font-bold text-paper">
+      <span className="sr-only">Sconto del {percent}%</span>
+      <span aria-hidden>−{percent}%</span>
+    </span>
+  );
+}
+
+function ProductImage({ pick, eager = false }: { pick: Pick; eager?: boolean }) {
+  if (!pick.image) return null;
+  return (
+    // Amazon does not allow its images to be cached or re-encoded, so next/image is not an option.
+    <img
+      src={pick.image.url}
+      width={pick.image.width}
+      height={pick.image.height}
+      alt=""
+      loading={eager ? "eager" : "lazy"}
+      className="size-full object-contain"
+    />
+  );
+}
+
+function Labels({ pick, lead }: { pick: Pick; lead: boolean }) {
+  const offer = kindLabel(pick);
+  if (!offer && !lead) return null;
+  const label = "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-semibold";
+  return (
+    <p className="flex flex-wrap gap-2">
+      {lead && <span className={`${label} bg-sky`}><Trophy aria-hidden className="size-4 text-brand" />Prima scelta</span>}
+      {offer && <span className={`${label} bg-sun/35`}><Zap aria-hidden className="size-4 fill-sun-deep" />{offer}</span>}
+    </p>
+  );
+}
+
+function Price({ pick, className }: { pick: Pick; className: string }) {
+  return (
+    <div>
+      {pick.discount !== null && pick.reference && (
+        <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-mute">
+          <DiscountBadge percent={pick.discount} />
+          <span>
+            <span className="sr-only">{referenceLabel(pick.reference.basis)} </span>
+            <s className="text-base">{formatPrice(pick.reference.amount, pick.currency)}</s>
+          </span>
+        </p>
+      )}
+      <p className={`mt-1 font-extrabold tracking-tight text-price ${className}`}>{formatPrice(pick.price, pick.currency)}</p>
+      {pick.promotion?.primeOnly && <p className="text-sm font-medium">Riservato ai clienti Prime</p>}
+    </div>
+  );
+}
+
+/** Small card for the row of offers on the homepage. */
+export function OfferTile({ pick }: { pick: Pick }) {
+  return (
+    <li className="w-48 shrink-0 snap-start sm:w-auto">
+      <a href={pick.url} target="_blank" rel="sponsored nofollow noopener" className="card flex h-full flex-col p-4 transition-colors hover:border-brand">
+        <span className="mb-3 block aspect-square"><ProductImage pick={pick} /></span>
+        <span className="mb-3 line-clamp-2 font-semibold leading-snug">{pick.title}</span>
+        <span className="mt-auto"><Price pick={pick} className="text-xl" /></span>
+        <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand">
+          Vedi su Amazon <ArrowRight aria-hidden className="size-4" />
+        </span>
+      </a>
+    </li>
+  );
+}
+
+export function ProductCard({ pick, index, lead }: { pick: Pick; index: number; lead: boolean }) {
+  const [mainReason, ...otherReasons] = pick.reasons;
+  return (
+    <li style={{ "--i": index } as React.CSSProperties} className="arrive card p-4 sm:p-5">
+      <article className="grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-3 sm:grid-cols-[10rem_1fr] sm:gap-x-6 md:grid-cols-[10rem_1fr_12.5rem] md:grid-rows-[auto_1fr]">
+        <div className="aspect-square md:row-span-2"><ProductImage pick={pick} eager={lead} /></div>
+
+        <div className="min-w-0 space-y-2">
+          <Labels pick={pick} lead={lead} />
+          <h3 className="font-semibold leading-snug break-words sm:text-lg">{pick.title}</h3>
+          {mainReason && <p className="text-[0.9375rem] text-mute">{reasonText(mainReason)}</p>}
+          {pick.rating !== null && pick.reviewCount !== null && (
+            <p className="text-sm"><span aria-hidden className="text-sun-deep">★ </span>{ratingText(pick.rating, pick.reviewCount)}</p>
+          )}
+        </div>
+
+        <div className="col-start-2 space-y-3 md:col-start-3 md:row-span-2 md:row-start-1">
+          <Price pick={pick} className="text-3xl" />
+          <a
+            href={pick.url}
+            target="_blank"
+            rel="sponsored nofollow noopener"
+            className="button button-amazon w-full px-3"
+            aria-label={`Vedi su Amazon: ${pick.title}`}
+          >
+            Vedi su Amazon <ArrowRight aria-hidden className="size-5" />
+          </a>
+        </div>
+
+        <details className="group col-span-2 text-[0.9375rem] leading-relaxed md:col-span-1 md:col-start-2 md:row-start-2">
+          <summary className="link inline-block cursor-pointer py-1 [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">Mostra dettagli</span>
+            <span className="hidden group-open:inline">Nascondi dettagli</span>
+          </summary>
+          <div className="mt-2 space-y-3">
+            {otherReasons.map((reason) => <p key={reason.code}>{reasonText(reason)}</p>)}
+            {pick.kind === "unusual_price" && (
+              <p>
+                Il prezzo è molto sotto la norma. Può essere un&apos;occasione reale o un errore del venditore, che
+                potrebbe correggerlo o annullare l&apos;ordine.
+              </p>
+            )}
+            {pick.discount !== null && pick.reference && <p>{referenceExplanation[pick.reference.basis]}</p>}
+            {pick.features.length > 0 && (
+              <ul className="list-disc space-y-1.5 pl-5 marker:text-brand">
+                {pick.features.slice(0, 5).map((feature, position) => <li key={position}>{feature}</li>)}
+              </ul>
+            )}
+            {pick.seller && <p className="text-mute">Venduto da {pick.seller}</p>}
+          </div>
+        </details>
+      </article>
+    </li>
+  );
+}

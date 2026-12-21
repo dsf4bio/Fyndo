@@ -1,0 +1,137 @@
+import "server-only";
+import type { EngineSettings, MarketCode } from "@/config/markets";
+import type { SearchEvent, SearchFilters } from "@/lib/search-events";
+import { interpret, type Intent } from "../ai/intent";
+import { log, reportError } from "../log";
+import { marketplaceConfigured, searchMarketplace, type Listing } from "../marketplaces";
+import { select, type Criteria } from "./select";
+import type { MarketplaceQuery, Pick } from "./types";
+
+/** The whole search. Each step is announced when it really starts, with the numbers it produced. */
+export async function* runSearch(
+  request: { query: string; market: MarketCode; skipClarification: boolean; filters: SearchFilters },
+  settings: EngineSettings,
+): AsyncGenerator<SearchEvent> {
+  const { market } = request;
+  // Without a store there is nothing to search: do not spend an AI call.
+  if (!marketplaceConfigured(market)) {
+    log("error", "search.not_configured", { market });
+    yield { type: "error", code: "not_configured" };
+    return;
+  }
+
+  yield { type: "stage", stage: "understand" };
+  const understood = await interpret(
+    request.skipClarification ? `${request.query}\n(Non chiedere chiarimenti: usa l'interpretazione più comune.)` : request.query,
+    market,
+    settings,
+  );
+  const { filters } = request;
+  const intent: Intent = {
+    ...understood,
+    minPrice: filters.minPrice ?? understood.minPrice,
+    maxPrice: filters.maxPrice ?? understood.maxPrice,
+    searchIndex: filters.searchIndex ?? understood.searchIndex,
+  };
+  if (intent.status === "clarify" && intent.clarification) {
+    yield { type: "clarify", ...intent.clarification };
+    return;
+  }
+  if (intent.status !== "ok") {
+    yield { type: "error", code: "unsupported" };
+    return;
+  }
+
+  yield { type: "stage", stage: "search", understood: summarize(intent) };
+  const query = toQuery(intent, settings);
+  if (query.minPrice > query.maxPrice) {
+    yield { type: "error", code: "price_out_of_range" };
+    return;
+  }
+  const listings = [await searchMarketplace(query, market, settings)];
+  // Second pass: same request, discounted products only. Its failure must not cost the first one.
+  try {
+    listings.push(
+      await searchMarketplace({ ...query, minDiscount: settings.ranking.dealMinDiscount }, market, settings),
+    );
+  } catch (error) {
+    reportError("search.discounted_pass", error);
+  }
+  const products = listings.flatMap((listing) => listing.products);
+
+  yield { type: "stage", stage: "select", found: new Set(products.map((product) => product.id)).size };
+  const { picks, eligible, rejected } = select(products, intent, settings);
+  log("info", "search.done", { market, found: products.length, eligible, shown: picks.length, ...rejected });
+  // Why products were rejected is internal: it goes to the log, not to the browser.
+  yield { type: "done", picks, checkedAt: oldest(listings) };
+}
+
+/** Best current offers across the searches chosen for this market, or for one of its categories. */
+export async function findDeals(
+  market: MarketCode,
+  settings: EngineSettings,
+  category: string | null = null,
+): Promise<{ picks: Pick[]; checkedAt: string } | null> {
+  if (!marketplaceConfigured(market)) return null;
+  const listings: Listing[] = [];
+  const groups: Pick[][] = [];
+  for (const { keywords, searchIndex } of settings.dealSearches) {
+    if (category && category !== searchIndex) continue;
+    try {
+      const listing = await searchMarketplace(
+        { ...toQuery({ ...anything, keywords, searchIndex }, settings), minDiscount: settings.ranking.dealMinDiscount },
+        market,
+        settings,
+      );
+      listings.push(listing);
+      groups.push(select(listing.products, anything, settings).picks.filter((pick) => pick.kind !== null));
+    } catch (error) {
+      reportError("deals.search", error);
+    }
+  }
+  if (!listings.length) return null;
+  // One from each search in turn, so that a single category cannot fill the page.
+  const picks = Array.from({ length: settings.requirements.maxResults }, (_, rank) => groups.flatMap((group) => group[rank] ?? []))
+    .flat()
+    .filter((pick, index, all) => all.findIndex((other) => other.id === pick.id) === index)
+    .slice(0, settings.requirements.maxResults);
+  return { picks, checkedAt: oldest(listings) };
+}
+
+const anything: Criteria = {
+  productTerms: [], accessoryTerms: [], brand: null, minPrice: null, maxPrice: null,
+  mustHave: [], niceToHave: [], exclude: [],
+};
+
+function toQuery(
+  intent: Criteria & globalThis.Pick<Intent, "keywords" | "searchIndex">,
+  { requirements }: EngineSettings,
+): MarketplaceQuery {
+  return {
+    keywords: intent.brand && !intent.keywords.toLowerCase().includes(intent.brand.name.toLowerCase())
+      ? `${intent.brand.name} ${intent.keywords}`
+      : intent.keywords,
+    searchIndex: intent.searchIndex,
+    brand: intent.brand?.required ? intent.brand.name : null,
+    minPrice: Math.max(requirements.minPrice, intent.minPrice ?? 0),
+    maxPrice: Math.min(requirements.maxPrice, intent.maxPrice ?? Infinity),
+    minRating: requirements.minRating,
+    minDiscount: null,
+  };
+}
+
+function summarize(intent: Intent) {
+  return {
+    category: intent.category,
+    brand: intent.brand?.name ?? null,
+    minPrice: intent.minPrice,
+    maxPrice: intent.maxPrice,
+    required: intent.mustHave.map((need) => need.label),
+    preferred: intent.niceToHave.map((wish) => wish.label),
+    excluded: intent.exclude.map((unwanted) => unwanted.label),
+  };
+}
+
+function oldest(listings: Listing[]): string {
+  return listings.map((listing) => listing.fetchedAt).sort()[0]!;
+}
