@@ -7,7 +7,7 @@ export function CompanyDetails({ lang }: { lang: Lang }) {
   if (!companyComplete) return <p className="rounded-xl bg-sun/35 p-4 font-medium">{ui[lang].companyMissing}</p>;
   return (
     <p>
-      {company.name}, {company.address}, {ui[lang].footer.vat} {company.vat}. Email:{" "}
+      {company.name}, {company.address}{company.vat && `, ${ui[lang].footer.vat} ${company.vat}`}. Email:{" "}
       <a className="link" href={`mailto:${company.email}`}>{company.email}</a>
     </p>
   );

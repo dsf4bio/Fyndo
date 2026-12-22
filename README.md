@@ -29,7 +29,7 @@ npm run build
 1. Ottenere l'accesso alla Creators API e compilare le variabili `AMAZON_IT_*`.
 2. Impostare `ANTHROPIC_API_KEY`.
 3. Impostare un limite di spesa mensile nella Console di Anthropic.
-4. Compilare `COMPANY_*` e `SITE_URL`.
+4. Compilare `COMPANY_NAME`, `COMPANY_ADDRESS`, `COMPANY_EMAIL` e `SITE_URL`. `COMPANY_VAT` solo se esiste una partita IVA.
 5. Far rivedere le pagine legali.
 6. Provare ricerche reali: i test usano risposte costruite sulla documentazione, non l'API vera.
 
