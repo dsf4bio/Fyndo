@@ -16,13 +16,13 @@ export const it = {
     cookie: "Cookie Policy",
     terms: "Termini di utilizzo",
   },
-  searchBar: { label: "Cosa stai cercando?", hints: ["Cuffie Bluetooth sotto 50 €", "Aspirapolvere max 250 €", "Portatile con 16 GB di RAM", "Regalo per lei sotto 30 €"], guide: "Scrivi cosa vuoi e quanto vuoi spendere", guideTry: "Tocca un esempio per provare:", button: "Cerca" },
+  searchBar: { label: "Cosa stai cercando?", hints: ["Cuffie per correre", "Aspirapolvere per animali", "Portatile per l'università", "Zaino da trekking leggero"], guide: "Scrivi cosa vuoi e a cosa ti serve", guideTry: "Tocca un esempio per provare:", button: "Cerca" },
   hero: {
     title: "Prima di acquistare, cerca su FYNDO.",
     subtitle: "Il tuo prodotto sempre al miglior prezzo.",
     benefits: ["Prezzi bassi", "Sconti verificati", "Offerte lampo", "Ricerca smart"],
     examplesLabel: "Esempi di ricerca",
-    examples: ["Cuffie sotto 50 € con cancellazione del rumore", "Aspirapolvere per animali, max 250 €", "Portatile leggero, almeno 16 GB di RAM"],
+    examples: ["Cuffie per viaggiare in aereo", "Scarpe comode per camminare", "Monitor per lavorare da casa"],
   },
   categories: {
     label: "Offerte per categoria",

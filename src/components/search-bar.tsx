@@ -19,7 +19,7 @@ export function SearchBar({ lang, defaultValue = "", autoFocus = false }: { lang
   const [typed, setTyped] = useState({ hint: 0, length: hints[0]!.length, deleting: false });
   const hint = hints[typed.hint]!;
 
-  // Typewriter loop. The examples teach what can be asked: a budget and requirements, not only a name.
+  // Typewriter loop. The examples teach to say what the product is for. No prices: the catalogue may have nothing there.
   useEffect(() => {
     if (!empty || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const { length, deleting } = typed;

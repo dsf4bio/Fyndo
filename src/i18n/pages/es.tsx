@@ -11,7 +11,7 @@ export const es: PagesCopy = {
       <>
         <p className="text-lg">Escribe lo que buscas como se lo dirías a una persona. FYNDO se ocupa del resto.</p>
         <h2>Busca el producto</h2>
-        <p>Indica qué necesitas, cuánto quieres gastar y qué características te importan. Un modelo de inteligencia artificial convierte la frase en una búsqueda precisa.</p>
+        <p>Indica qué necesitas, para qué lo usarás y qué características te importan. El precio lo puedes filtrar después, en los resultados. Un modelo de inteligencia artificial convierte la frase en una búsqueda precisa.</p>
         <h2>Nosotros buscamos y comparamos</h2>
         <p>Leemos precios, descuentos y características de Amazon. Primero cuenta cuánto se ajusta el producto a tu petición y después su valor: descuento, precio, características, valoraciones y promociones. Las comisiones no influyen en el orden.</p>
         <h2>Tú eliges</h2>

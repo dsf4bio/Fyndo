@@ -11,7 +11,7 @@ export const en: PagesCopy = {
       <>
         <p className="text-lg">Type what you want to buy. FYNDO does the rest.</p>
         <h2>Search for the product</h2>
-        <p>Say what you need, how much you want to spend and which features matter. An artificial intelligence model turns your sentence into a precise search.</p>
+        <p>Say what you need, what it is for and which features matter. You can filter the results by price afterwards. An artificial intelligence model turns your sentence into a precise search.</p>
         <h2>We search and compare</h2>
         <p>We read prices, discounts and features from Amazon. What counts first is how well a product matches your request, then its value: discount, price, features, ratings and promotions. Commissions do not affect the order.</p>
         <h2>You choose</h2>
