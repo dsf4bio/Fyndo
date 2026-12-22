@@ -11,7 +11,7 @@ import { HeroArt } from "@/components/hero-art";
 import { JsonLd } from "@/components/json-ld";
 import { OfferTile } from "@/components/product-card";
 import { PriceNote } from "@/components/product-list";
-import { RotatingBenefits } from "@/components/rotating-benefits";
+import { Benefits } from "@/components/benefits";
 import { SearchBar } from "@/components/search-bar";
 import { defaultMarket } from "@/config/markets";
 import { siteUrl } from "@/config/site";
@@ -70,7 +70,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             ))}
           </ul>
           <div className="mt-6">
-            <RotatingBenefits items={hero.benefits} />
+            <Benefits items={hero.benefits} />
           </div>
         </div>
       </div>

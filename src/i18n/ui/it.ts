@@ -20,7 +20,7 @@ export const it = {
   hero: {
     title: "Prima di acquistare, cerca su FYNDO.",
     subtitle: "Il tuo prodotto sempre al miglior prezzo.",
-    benefits: ["Prezzi bassi", "Sconti verificati", "Offerte lampo", "La scelta migliore"],
+    benefits: ["Prezzi bassi", "Sconti verificati", "Offerte lampo", "Ricerca smart"],
     examplesLabel: "Esempi di ricerca",
     examples: ["Cuffie sotto 50 € con cancellazione del rumore", "Aspirapolvere per animali, max 250 €", "Portatile leggero, almeno 16 GB di RAM"],
   },

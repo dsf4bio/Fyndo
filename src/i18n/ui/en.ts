@@ -22,7 +22,7 @@ export const en: Ui = {
   hero: {
     title: "Before you buy, search on FYNDO.",
     subtitle: "Your product, always at the best price.",
-    benefits: ["Low prices", "Verified discounts", "Flash deals", "The best pick"],
+    benefits: ["Low prices", "Verified discounts", "Flash deals", "Smart search"],
     examplesLabel: "Example searches",
     examples: ["Headphones under €50 with noise cancelling", "Vacuum for pets, up to €250", "Light laptop, at least 16 GB of RAM"],
   },
