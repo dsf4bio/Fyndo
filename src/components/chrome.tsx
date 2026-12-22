@@ -50,6 +50,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <div className="max-w-xl space-y-3">
           <Logo className="text-xl" />
           <p className="font-medium">{footer.associate}</p>
+          <p className="text-mute">{footer.associateWhy}</p>
           <p className="text-mute">{footer.independent}</p>
           {details.length > 0 && <p className="text-mute">{details.join(", ")}</p>}
           {company.email && <p><a className="link" href={`mailto:${company.email}`}>{company.email}</a></p>}

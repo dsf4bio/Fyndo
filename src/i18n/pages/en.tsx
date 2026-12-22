@@ -95,6 +95,18 @@ export const en: PagesCopy = {
         <CompanyDetails lang="en" />
         <h2>What FYNDO does</h2>
         <p>FYNDO is a free service that searches and selects products sold on Amazon. It does not sell products and is not a party to the purchase contract, which you make with Amazon or the seller.</p>
+        <h2>Purchases on Amazon</h2>
+        <p>FYNDO helps you search in a smart way. When you open a product you move to Amazon: the order, the payment and the sales contract happen there, between you and Amazon or the seller, under their terms.</p>
+        <p>FYNDO does not take payments, does not handle orders and does not own or ship the products. To the extent permitted by law, it is therefore not liable for:</p>
+        <ul>
+          <li>payments, charges and other transactions;</li>
+          <li>the quality, conformity, safety and availability of products;</li>
+          <li>shipping, delays and missing deliveries;</li>
+          <li>returns, withdrawal, refunds and warranty.</li>
+        </ul>
+        <p>For any problem with an order, contact Amazon customer service or the seller. FYNDO cannot see or change your orders.</p>
+        <h2>Product selection</h2>
+        <p>The results depend on the data Amazon provides and on your request, which is read by an automatic system that can make mistakes. They help you choose. They do not guarantee that a product is the cheapest or the best for you.</p>
         <h2>Prices and product information</h2>
         <p>The information comes from Amazon and can change at any time. The price, availability and description shown on Amazon when you buy always apply. Before you order, check that the product has the features you need.</p>
         <h2>Unusual prices</h2>
@@ -102,7 +114,7 @@ export const en: PagesCopy = {
         <h2>Fair use</h2>
         <p>You may not query the service with automated tools, bypass its limits or systematically extract its content.</p>
         <h2>Governing law</h2>
-        <p>Italian law applies. The rights that the law gives to consumers remain valid.</p>
+        <p>Italian law applies. These terms do not exclude liability for wilful misconduct or gross negligence, or the rights that the law gives to consumers.</p>
       </>
     ),
   },

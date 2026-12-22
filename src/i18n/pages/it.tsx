@@ -89,6 +89,18 @@ export const it: PagesCopy = {
         <CompanyDetails lang="it" />
         <h2>Che cosa fa FYNDO</h2>
         <p>FYNDO è un servizio gratuito che cerca e seleziona prodotti in vendita su Amazon. Non vende prodotti e non è parte del contratto di acquisto, che concludi con Amazon o con il venditore.</p>
+        <h2>Acquisti su Amazon</h2>
+        <p>FYNDO ti aiuta a cercare in modo intelligente. Quando apri un prodotto passi su Amazon: ordine, pagamento e contratto di vendita avvengono lì, tra te e Amazon o il venditore, alle loro condizioni.</p>
+        <p>FYNDO non incassa pagamenti, non gestisce ordini e non possiede né spedisce i prodotti. Nei limiti consentiti dalla legge, non risponde quindi di:</p>
+        <ul>
+          <li>pagamenti, addebiti e altre transazioni;</li>
+          <li>qualità, conformità, sicurezza e disponibilità dei prodotti;</li>
+          <li>spedizioni, ritardi e mancate consegne;</li>
+          <li>resi, recesso, rimborsi e garanzia.</li>
+        </ul>
+        <p>Per qualsiasi problema con un ordine rivolgiti al servizio clienti di Amazon o al venditore. FYNDO non può vedere né modificare i tuoi ordini.</p>
+        <h2>Selezione dei prodotti</h2>
+        <p>I risultati dipendono dai dati forniti da Amazon e dalla tua richiesta, interpretata da un sistema automatico che può sbagliare. Sono un aiuto alla scelta, non una garanzia che il prodotto sia il più economico o il più adatto a te.</p>
         <h2>Prezzi e informazioni sui prodotti</h2>
         <p>Le informazioni arrivano da Amazon e possono cambiare in ogni momento. Valgono sempre il prezzo, la disponibilità e la descrizione mostrati su Amazon quando acquisti. Prima di ordinare controlla che il prodotto abbia le caratteristiche che ti servono.</p>
         <h2>Prezzi insoliti</h2>
@@ -96,7 +108,7 @@ export const it: PagesCopy = {
         <h2>Uso corretto</h2>
         <p>Non è consentito interrogare il servizio con strumenti automatici, aggirarne i limiti o estrarne sistematicamente i contenuti.</p>
         <h2>Legge applicabile</h2>
-        <p>Si applica la legge italiana. Restano validi i diritti che la legge riconosce ai consumatori.</p>
+        <p>Si applica la legge italiana. Queste condizioni non escludono la responsabilità per dolo o colpa grave, né i diritti che la legge riconosce ai consumatori.</p>
       </>
     ),
   },

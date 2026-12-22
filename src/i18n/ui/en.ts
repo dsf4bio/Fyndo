@@ -11,6 +11,7 @@ export const en: Ui = {
   skip: "Skip to content",
   footer: {
     associate: "As an Amazon Associate I earn from qualifying purchases.",
+    associateWhy: "It is a small commission paid by Amazon: your price stays the same and it keeps FYNDO online and free.",
     independent: "FYNDO is an independent service. It is not run, sponsored or endorsed by Amazon.",
     vat: "VAT no.",
     affiliation: "Affiliate programme",

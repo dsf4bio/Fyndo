@@ -95,6 +95,18 @@ export const es: PagesCopy = {
         <CompanyDetails lang="es" />
         <h2>Qué hace FYNDO</h2>
         <p>FYNDO es un servicio gratuito que busca y selecciona productos a la venta en Amazon. No vende productos ni es parte del contrato de compra, que celebras con Amazon o con el vendedor.</p>
+        <h2>Compras en Amazon</h2>
+        <p>FYNDO te ayuda a buscar de forma inteligente. Cuando abres un producto pasas a Amazon: el pedido, el pago y el contrato de venta se realizan allí, entre tú y Amazon o el vendedor, según sus condiciones.</p>
+        <p>FYNDO no cobra pagos, no gestiona pedidos y no posee ni envía los productos. En la medida permitida por la ley, no responde por tanto de:</p>
+        <ul>
+          <li>pagos, cargos y otras transacciones;</li>
+          <li>calidad, conformidad, seguridad y disponibilidad de los productos;</li>
+          <li>envíos, retrasos y entregas no realizadas;</li>
+          <li>devoluciones, desistimiento, reembolsos y garantía.</li>
+        </ul>
+        <p>Si tienes un problema con un pedido, contacta con el servicio de atención al cliente de Amazon o con el vendedor. FYNDO no puede ver ni modificar tus pedidos.</p>
+        <h2>Selección de productos</h2>
+        <p>Los resultados dependen de los datos que proporciona Amazon y de tu petición, interpretada por un sistema automático que puede equivocarse. Son una ayuda para elegir, no una garantía de que el producto sea el más barato o el más adecuado para ti.</p>
         <h2>Precios e información de los productos</h2>
         <p>La información procede de Amazon y puede cambiar en cualquier momento. Siempre se aplican el precio, la disponibilidad y la descripción que muestra Amazon cuando compras. Antes de hacer el pedido, comprueba que el producto tiene las características que necesitas.</p>
         <h2>Precios inusuales</h2>
@@ -102,7 +114,7 @@ export const es: PagesCopy = {
         <h2>Uso correcto</h2>
         <p>No está permitido consultar el servicio con herramientas automáticas, eludir sus límites ni extraer sistemáticamente sus contenidos.</p>
         <h2>Ley aplicable</h2>
-        <p>Se aplica la ley italiana. Siguen siendo válidos los derechos que la ley reconoce a los consumidores.</p>
+        <p>Se aplica la ley italiana. Estas condiciones no excluyen la responsabilidad por dolo o culpa grave, ni los derechos que la ley reconoce a los consumidores.</p>
       </>
     ),
   },

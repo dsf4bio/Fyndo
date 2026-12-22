@@ -11,6 +11,7 @@ export const es: Ui = {
   skip: "Ir al contenido",
   footer: {
     associate: "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.",
+    associateWhy: "Es una pequeña comisión que paga Amazon: tu precio no cambia y nos permite mantener FYNDO en línea y gratuito.",
     independent: "FYNDO es un servicio independiente. Amazon no lo gestiona, patrocina ni aprueba.",
     vat: "NIF/IVA",
     affiliation: "Programa de afiliación",

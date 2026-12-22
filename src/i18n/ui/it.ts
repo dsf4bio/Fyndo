@@ -9,6 +9,7 @@ export const it = {
   skip: "Vai al contenuto",
   footer: {
     associate: "In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.",
+    associateWhy: "È una piccola commissione pagata da Amazon: per te il prezzo non cambia e a noi permette di tenere FYNDO online e gratuito.",
     independent: "FYNDO è un servizio indipendente. Non è gestito, sponsorizzato o approvato da Amazon.",
     vat: "P. IVA",
     affiliation: "Programma di affiliazione",
