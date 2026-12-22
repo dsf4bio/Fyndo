@@ -34,7 +34,7 @@ export default async function SearchPage({ params, searchParams }: PageProps<"/[
       <h1 className={query ? "sr-only" : "mb-5 text-3xl font-extrabold tracking-tight"}>
         {query ? results.titleFor(query) : results.prompt}
       </h1>
-      <SearchBar lang={lang} defaultValue={query} autoFocus={!query} />
+      <SearchBar key={query} lang={lang} defaultValue={query} autoFocus={!query} />
       {query.length >= 2 && (
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-[14.5rem_1fr]">
           <Filters key={`filters:${key}`} lang={lang} query={query} filters={filters} />
