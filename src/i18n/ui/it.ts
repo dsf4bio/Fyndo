@@ -19,7 +19,7 @@ export const it = {
   searchBar: { label: "Cosa stai cercando?", placeholder: "Cosa vuoi comprare?", button: "Cerca" },
   hero: {
     title: "Prima di acquistare, cerca su FYNDO.",
-    subtitle: "Prezzi bassi e sconti veri su Amazon.",
+    subtitle: "Il tuo prodotto sempre al miglior prezzo.",
     benefits: ["Prezzi bassi", "Sconti verificati", "Offerte lampo", "La scelta migliore"],
     examplesLabel: "Esempi di ricerca",
     examples: ["Cuffie Bluetooth", "Aspirapolvere senza fili", "Trapano a batteria"],

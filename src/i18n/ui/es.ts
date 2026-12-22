@@ -21,7 +21,7 @@ export const es: Ui = {
   searchBar: { label: "¿Qué estás buscando?", placeholder: "¿Qué quieres comprar?", button: "Buscar" },
   hero: {
     title: "Antes de comprar, busca en FYNDO.",
-    subtitle: "Precios bajos y descuentos reales en Amazon.",
+    subtitle: "Tu producto, siempre al mejor precio.",
     benefits: ["Precios bajos", "Descuentos verificados", "Ofertas flash", "La mejor elección"],
     examplesLabel: "Ejemplos de búsqueda",
     examples: ["Auriculares Bluetooth", "Aspiradora sin cable", "Taladro a batería"],
