@@ -5,7 +5,7 @@ export const it = {
     description: "Prima di comprare, cerca su FYNDO: prezzi confrontati, sconti verificati e offerte lampo di Amazon.",
   },
   tagline: "Prima di acquistare, cerca su FYNDO.",
-  nav: { label: "Principale", home: "Home", search: "Cerca", searchLong: "Cerca prodotti", deals: "Offerte", list: "La mia lista", how: "Come funziona", guides: "Guide", info: "Info", language: "Lingua" },
+  nav: { label: "Principale", home: "Home", searchLong: "Cerca prodotti", deals: "Offerte", list: "La mia lista", how: "Come funziona", guides: "Guide", info: "Info", language: "Lingua" },
   skip: "Vai al contenuto",
   footer: {
     associate: "In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.",
@@ -16,13 +16,13 @@ export const it = {
     cookie: "Cookie Policy",
     terms: "Termini di utilizzo",
   },
-  searchBar: { label: "Cosa stai cercando?", placeholder: "Cosa vuoi comprare?", button: "Cerca" },
+  searchBar: { label: "Cosa stai cercando?", hints: ["Cuffie Bluetooth sotto 50 € con cancellazione del rumore", "Aspirapolvere max 250 €, per animali", "Portatile leggero per studiare, almeno 16 GB di RAM", "Robot lavapavimenti sotto 400 €"], button: "Cerca" },
   hero: {
     title: "Prima di acquistare, cerca su FYNDO.",
     subtitle: "Il tuo prodotto sempre al miglior prezzo.",
     benefits: ["Prezzi bassi", "Sconti verificati", "Offerte lampo", "La scelta migliore"],
     examplesLabel: "Esempi di ricerca",
-    examples: ["Cuffie Bluetooth", "Aspirapolvere senza fili", "Trapano a batteria"],
+    examples: ["Cuffie sotto 50 € con cancellazione del rumore", "Aspirapolvere per animali, max 250 €", "Portatile leggero, almeno 16 GB di RAM"],
   },
   categories: {
     label: "Offerte per categoria",

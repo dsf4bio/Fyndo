@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, House, Info, Search, Tag } from "lucide-react";
+import { Heart, House, Info, Tag } from "lucide-react";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { ui } from "@/i18n";
@@ -9,7 +9,6 @@ import { SavedCount } from "./save-button";
 
 const items = [
   { route: "home", label: "home", Icon: House },
-  { route: "search", label: "search", Icon: Search },
   { route: "deals", label: "deals", Icon: Tag },
   { route: "list", label: "list", Icon: Heart },
   { route: "how", label: "info", Icon: Info },
@@ -21,7 +20,7 @@ export function BottomNav({ lang }: { lang: Lang }) {
   const { nav } = ui[lang];
   return (
     <nav aria-label={nav.label} className="sticky bottom-0 z-20 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden">
-      <ul className="grid grid-cols-5">
+      <ul className="grid grid-cols-4">
         {items.map(({ route, label, Icon }) => (
           <li key={route}>
             <Link

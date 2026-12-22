@@ -46,7 +46,7 @@ export function SavedList({ lang }: { lang: Lang }) {
       <div className="max-w-xl space-y-4 leading-relaxed">
         <h2 className="text-2xl font-bold tracking-tight">{copy.emptyTitle}</h2>
         <p>{copy.emptyText}</p>
-        <Link href={href(lang, "search")} className="button">{ui[lang].nav.searchLong}</Link>
+        <Link href={href(lang, "home")} className="button">{ui[lang].nav.searchLong}</Link>
       </div>
     );
   }

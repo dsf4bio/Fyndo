@@ -7,7 +7,7 @@ export const en: Ui = {
     description: "Before you buy, search on FYNDO: compared prices, verified discounts and Amazon flash deals.",
   },
   tagline: "Before you buy, search on FYNDO.",
-  nav: { label: "Main", home: "Home", search: "Search", searchLong: "Search products", deals: "Deals", list: "My list", how: "How it works", guides: "Guides", info: "Info", language: "Language" },
+  nav: { label: "Main", home: "Home", searchLong: "Search products", deals: "Deals", list: "My list", how: "How it works", guides: "Guides", info: "Info", language: "Language" },
   skip: "Skip to content",
   footer: {
     associate: "As an Amazon Associate I earn from qualifying purchases.",
@@ -18,13 +18,13 @@ export const en: Ui = {
     cookie: "Cookie Policy",
     terms: "Terms of use",
   },
-  searchBar: { label: "What are you looking for?", placeholder: "What do you want to buy?", button: "Search" },
+  searchBar: { label: "What are you looking for?", hints: ["Bluetooth headphones under €50 with noise cancelling", "Vacuum up to €250, for pets", "Light laptop for study, at least 16 GB of RAM", "Robot mop under €400"], button: "Search" },
   hero: {
     title: "Before you buy, search on FYNDO.",
     subtitle: "Your product, always at the best price.",
     benefits: ["Low prices", "Verified discounts", "Flash deals", "The best pick"],
     examplesLabel: "Example searches",
-    examples: ["Bluetooth headphones", "Cordless vacuum", "Cordless drill"],
+    examples: ["Headphones under €50 with noise cancelling", "Vacuum for pets, up to €250", "Light laptop, at least 16 GB of RAM"],
   },
   categories: {
     label: "Deals by category",

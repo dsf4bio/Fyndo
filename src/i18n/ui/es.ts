@@ -7,7 +7,7 @@ export const es: Ui = {
     description: "Antes de comprar, busca en FYNDO: precios comparados, descuentos verificados y ofertas flash de Amazon.",
   },
   tagline: "Antes de comprar, busca en FYNDO.",
-  nav: { label: "Principal", home: "Inicio", search: "Buscar", searchLong: "Buscar productos", deals: "Ofertas", list: "Mi lista", how: "Cómo funciona", guides: "Guías", info: "Info", language: "Idioma" },
+  nav: { label: "Principal", home: "Inicio", searchLong: "Buscar productos", deals: "Ofertas", list: "Mi lista", how: "Cómo funciona", guides: "Guías", info: "Info", language: "Idioma" },
   skip: "Ir al contenido",
   footer: {
     associate: "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.",
@@ -18,13 +18,13 @@ export const es: Ui = {
     cookie: "Política de cookies",
     terms: "Condiciones de uso",
   },
-  searchBar: { label: "¿Qué estás buscando?", placeholder: "¿Qué quieres comprar?", button: "Buscar" },
+  searchBar: { label: "¿Qué estás buscando?", hints: ["Auriculares Bluetooth por menos de 50 € con cancelación de ruido", "Aspiradora máx. 250 €, para mascotas", "Portátil ligero para estudiar, mínimo 16 GB de RAM", "Robot friegasuelos por menos de 400 €"], button: "Buscar" },
   hero: {
     title: "Antes de comprar, busca en FYNDO.",
     subtitle: "Tu producto, siempre al mejor precio.",
     benefits: ["Precios bajos", "Descuentos verificados", "Ofertas flash", "La mejor elección"],
     examplesLabel: "Ejemplos de búsqueda",
-    examples: ["Auriculares Bluetooth", "Aspiradora sin cable", "Taladro a batería"],
+    examples: ["Auriculares por menos de 50 € con cancelación de ruido", "Aspiradora para mascotas, máx. 250 €", "Portátil ligero, mínimo 16 GB de RAM"],
   },
   categories: {
     label: "Ofertas por categoría",

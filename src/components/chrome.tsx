@@ -13,7 +13,6 @@ export const container = "mx-auto w-full max-w-[70rem] px-5 sm:px-8";
 export function Header({ lang }: { lang: Lang }) {
   const { nav } = ui[lang];
   const items = [
-    [href(lang, "search"), nav.searchLong],
     [href(lang, "deals"), nav.deals],
     ...(guides[lang].length ? [[guidePath(lang), nav.guides] as const] : []),
     [href(lang, "how"), nav.how],
