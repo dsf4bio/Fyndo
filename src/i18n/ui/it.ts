@@ -16,7 +16,7 @@ export const it = {
     cookie: "Cookie Policy",
     terms: "Termini di utilizzo",
   },
-  searchBar: { label: "Cosa stai cercando?", hints: ["Cuffie Bluetooth sotto 50 € con cancellazione del rumore", "Aspirapolvere max 250 €, per animali", "Portatile leggero per studiare, almeno 16 GB di RAM", "Robot lavapavimenti sotto 400 €"], button: "Cerca" },
+  searchBar: { label: "Cosa stai cercando?", hints: ["Cuffie Bluetooth sotto 50 €", "Aspirapolvere max 250 €", "Portatile con 16 GB di RAM", "Regalo per lei sotto 30 €"], button: "Cerca" },
   hero: {
     title: "Prima di acquistare, cerca su FYNDO.",
     subtitle: "Il tuo prodotto sempre al miglior prezzo.",

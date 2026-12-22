@@ -10,30 +10,44 @@ import { MAX_QUERY_LENGTH } from "@/lib/search-events";
 export function SearchBar({ lang, defaultValue = "", autoFocus = false }: { lang: Lang; defaultValue?: string; autoFocus?: boolean }) {
   const { searchBar } = ui[lang];
   const [empty, setEmpty] = useState(!defaultValue);
-  const [hint, setHint] = useState(0);
+  const { hints } = searchBar;
+  // Starts complete: that is what people see with reduced motion or before the page is ready.
+  const [typed, setTyped] = useState({ hint: 0, length: hints[0]!.length, deleting: false });
+  const hint = hints[typed.hint]!;
 
-  // The examples teach what can be asked: budget and requirements, not only a product name.
+  // Typewriter loop. The examples teach what can be asked: a budget and requirements, not only a name.
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(() => {
-      if (!document.activeElement?.matches("textarea")) setHint((value) => (value + 1) % searchBar.hints.length);
-    }, 3500);
-    return () => clearInterval(timer);
-  }, [searchBar.hints.length]);
+    if (!empty || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const { length, deleting } = typed;
+    const complete = !deleting && length === hint.length;
+    const timer = setTimeout(() => {
+      if (complete) {
+        // Rests on the whole example while the field is in use.
+        setTyped({ ...typed, deleting: !document.activeElement?.matches("textarea") });
+      } else if (deleting && length === 0) {
+        setTyped({ hint: (typed.hint + 1) % hints.length, length: 0, deleting: false });
+      } else {
+        setTyped({ ...typed, length: length + (deleting ? -1 : 1) });
+      }
+    }, complete ? 2000 : deleting ? 25 : 60);
+    return () => clearTimeout(timer);
+  }, [typed, empty, hint, hints.length]);
+
   return (
     <Form
       action={href(lang, "search")}
       role="search"
       className="card flex flex-col gap-2 p-2 transition-colors focus-within:border-brand sm:flex-row sm:items-stretch"
     >
-      <label className="flex min-h-12 flex-1 cursor-text items-center gap-3 px-3 py-2">
+      <label className="group flex min-h-12 flex-1 cursor-text items-center gap-3 px-3 py-2">
         <Search aria-hidden className="size-6 shrink-0 text-mute" />
         <span className="sr-only">{searchBar.label}</span>
         <span className="relative w-full">
-          {/* Not a placeholder: a placeholder wraps and would change the height at every turn. */}
+          {/* Not a placeholder: its text could not have a cursor, and would wrap onto a second line. */}
           {empty && (
-            <span key={hint} aria-hidden className="arrive pointer-events-none absolute inset-x-0 top-0 truncate text-lg leading-snug text-mute">
-              {searchBar.hints[hint]}
+            <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 truncate text-lg leading-snug text-mute">
+              {hint.slice(0, typed.length)}
+              <span className="ml-0.5 border-l-2 border-brand group-focus-within:hidden motion-safe:animate-pulse motion-reduce:hidden" />
             </span>
           )}
           <textarea

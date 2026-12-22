@@ -18,7 +18,7 @@ export const en: Ui = {
     cookie: "Cookie Policy",
     terms: "Terms of use",
   },
-  searchBar: { label: "What are you looking for?", hints: ["Bluetooth headphones under €50 with noise cancelling", "Vacuum up to €250, for pets", "Light laptop for study, at least 16 GB of RAM", "Robot mop under €400"], button: "Search" },
+  searchBar: { label: "What are you looking for?", hints: ["Headphones under €50", "Vacuum for pets under €250", "Laptop with 16 GB of RAM", "Gift for her under €30"], button: "Search" },
   hero: {
     title: "Before you buy, search on FYNDO.",
     subtitle: "Your product, always at the best price.",

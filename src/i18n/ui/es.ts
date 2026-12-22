@@ -18,7 +18,7 @@ export const es: Ui = {
     cookie: "Política de cookies",
     terms: "Condiciones de uso",
   },
-  searchBar: { label: "¿Qué estás buscando?", hints: ["Auriculares Bluetooth por menos de 50 € con cancelación de ruido", "Aspiradora máx. 250 €, para mascotas", "Portátil ligero para estudiar, mínimo 16 GB de RAM", "Robot friegasuelos por menos de 400 €"], button: "Buscar" },
+  searchBar: { label: "¿Qué estás buscando?", hints: ["Auriculares por menos de 50 €", "Aspiradora máx. 250 €", "Portátil con 16 GB de RAM", "Regalo para ella máx. 30 €"], button: "Buscar" },
   hero: {
     title: "Antes de comprar, busca en FYNDO.",
     subtitle: "Tu producto, siempre al mejor precio.",
