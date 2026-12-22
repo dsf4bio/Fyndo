@@ -22,7 +22,7 @@ export const es: Ui = {
   searchBar: { label: "¿Qué estás buscando?", hints: ["Auriculares para correr", "Aspiradora para mascotas", "Portátil para la universidad", "Mochila de trekking ligera"], guide: "Escribe qué quieres y para qué", guideTry: "Toca un ejemplo para probar:", button: "Buscar" },
   hero: {
     title: "Antes de comprar, busca en FYNDO.",
-    subtitle: "Tu producto, siempre al mejor precio.",
+    subtitle: "Tu producto a un gran precio.",
     benefits: ["Precios bajos", "Descuentos verificados", "Ofertas flash", "Búsqueda smart"],
     examplesLabel: "Ejemplos de búsqueda",
     examples: ["Auriculares para viajar en avión", "Zapatos cómodos para caminar", "Monitor para trabajar en casa"],

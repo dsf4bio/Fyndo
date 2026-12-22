@@ -22,7 +22,7 @@ export const en: Ui = {
   searchBar: { label: "What are you looking for?", hints: ["Headphones for running", "Vacuum for pet hair", "Laptop for university", "Light hiking backpack"], guide: "Type what you want and what it's for", guideTry: "Tap an example to try:", button: "Search" },
   hero: {
     title: "Before you buy, search on FYNDO.",
-    subtitle: "Your product, always at the best price.",
+    subtitle: "Your product at a great price.",
     benefits: ["Low prices", "Verified discounts", "Flash deals", "Smart search"],
     examplesLabel: "Example searches",
     examples: ["Headphones for flying", "Comfortable walking shoes", "Monitor for working from home"],
