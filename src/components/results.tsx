@@ -208,7 +208,6 @@ function Handoff({ lang, url, category, minPrice, maxPrice, wishes }: Extract<Se
       <a href={url} target="_blank" rel="sponsored nofollow noopener" className="button button-amazon w-full sm:w-auto">
         {copy.cta} <ArrowRight aria-hidden className="size-5" />
       </a>
-      <p className="text-sm text-mute">{ui[lang].footer.associate}</p>
     </Message>
   );
 }
