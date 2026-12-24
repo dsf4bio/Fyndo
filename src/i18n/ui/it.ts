@@ -87,6 +87,16 @@ export const it = {
     nothingTitle: "Non abbiamo trovato un'offerta da consigliarti",
     nothingText: "Prova ad alzare il prezzo massimo, a togliere una caratteristica o a usare parole diverse.",
   },
+  handoff: {
+    title: "La tua ricerca è pronta",
+    text: (category: string) => `Apri su Amazon ${category || "i prodotti"} che corrispondono alla tua richiesta.`,
+    checks: "Prima di scegliere, controlla",
+    from: (price: string) => `Prezzo da ${price}`,
+    upTo: (price: string) => `Prezzo fino a ${price}`,
+    total: "Il totale con la spedizione",
+    reviews: "Le recensioni più recenti",
+    cta: "Vedi i risultati su Amazon",
+  },
   list: {
     title: "La mia lista",
     lead: "I prodotti che hai salvato, con i prezzi attuali su Amazon. La lista resta su questo dispositivo.",

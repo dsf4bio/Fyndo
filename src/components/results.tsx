@@ -1,8 +1,10 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { formatTime, ui } from "@/i18n";
+import { formatPrice, formatTime, ui } from "@/i18n";
+import { defaultMarket, markets } from "@/config/markets";
 import { href, type Lang } from "@/i18n/config";
 import type { SearchErrorCode, SearchEvent, SearchFilters } from "@/lib/search-events";
 import type { Pick } from "@/server/engine/types";
@@ -13,7 +15,7 @@ interface Progress {
   category: string;
   found: number | null;
 }
-type Outcome = Extract<SearchEvent, { type: "clarify" | "done" | "error" }>;
+type Outcome = Extract<SearchEvent, { type: "clarify" | "done" | "handoff" | "error" }>;
 
 const start: Progress = { stage: "understand", category: "", found: null };
 
@@ -89,6 +91,7 @@ export function Results({ lang, query, skipClarification, filters }: { lang: Lan
     <section aria-live="polite" aria-busy={!outcome}>
       {!outcome && <Steps lang={lang} {...progress} />}
       {outcome?.type === "clarify" && <Clarify lang={lang} query={query} {...outcome} />}
+      {outcome?.type === "handoff" && <Handoff lang={lang} {...outcome} />}
       {outcome?.type === "error" && <Failure lang={lang} code={outcome.code} retry={retry} />}
       {outcome?.type === "done" &&
         (outcome.picks.length ? (
@@ -179,6 +182,34 @@ function Message({ title, children }: { title: string; children: React.ReactNode
       <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
       {children}
     </div>
+  );
+}
+
+/** Amazon allows links to its result pages only next to original content about them: keep the list. */
+function Handoff({ lang, url, category, minPrice, maxPrice, wishes }: Extract<SearchEvent, { type: "handoff" }> & { lang: Lang }) {
+  const copy = ui[lang].handoff;
+  const price = (amount: number) => formatPrice(lang, amount, markets[defaultMarket].currency, 0);
+  const checks = [
+    ...wishes,
+    ...(minPrice ? [copy.from(price(minPrice))] : []),
+    ...(maxPrice ? [copy.upTo(price(maxPrice))] : []),
+    copy.total,
+    copy.reviews,
+  ];
+  return (
+    <Message title={copy.title}>
+      <p className="text-lg">{copy.text(category)}</p>
+      <div className="rounded-2xl bg-sky p-5">
+        <h3 className="font-bold">{copy.checks}</h3>
+        <ul className="mt-2 list-disc space-y-1.5 pl-5 marker:text-brand">
+          {checks.map((check) => <li key={check}>{check}</li>)}
+        </ul>
+      </div>
+      <a href={url} target="_blank" rel="sponsored nofollow noopener" className="button button-amazon w-full sm:w-auto">
+        {copy.cta} <ArrowRight aria-hidden className="size-5" />
+      </a>
+      <p className="text-sm text-mute">{ui[lang].footer.associate}</p>
+    </Message>
   );
 }
 

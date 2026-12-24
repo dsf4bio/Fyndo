@@ -23,6 +23,8 @@ export type SearchEvent =
   | { type: "stage"; stage: "select"; found: number }
   | { type: "clarify"; question: string; options: string[] }
   | { type: "done"; picks: Pick[]; checkedAt: string }
+  /** The store gives no data right now: the search continues on its own site. */
+  | { type: "handoff"; url: string; category: string; minPrice: number | null; maxPrice: number | null; wishes: string[] }
   | { type: "error"; code: SearchErrorCode };
 
 /** The /api/list response. */

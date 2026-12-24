@@ -109,3 +109,13 @@ it("shows a deal once even when several searches return it", async () => {
   const settings = mergeSettings({ limits: { amazonPerSecond: 1000 } });
   expect((await findDeals("IT", settings))?.picks.map((pick) => pick.id)).toEqual(["A1"]);
 });
+
+it("continues on Amazon, with our tag and only the visitor's prices, when Amazon gives no data", async () => {
+  vi.stubEnv("AMAZON_IT_PARTNER_TAG", "x-21");
+  const wish = { label: "Quiet", terms: ["silenzioso"] };
+  world({ ...intent, niceToHave: [wish] }, () => Response.json({ type: "AccessDeniedException", reason: "AssociateNotEligible" }, { status: 403 }));
+  expect((await run()).at(-1)).toEqual({
+    type: "handoff", category: intent.category, minPrice: null, maxPrice: 150, wishes: ["Quiet"],
+    url: "https://www.amazon.it/s?k=Bosch+trapano+batteria&rh=p_36%3A-15000&tag=x-21",
+  });
+});

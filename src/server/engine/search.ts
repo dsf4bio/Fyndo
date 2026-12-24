@@ -5,7 +5,7 @@ import type { SearchEvent, SearchFilters } from "@/lib/search-events";
 import { interpret, type Intent } from "../ai/intent";
 import { ServiceError } from "../errors";
 import { log, reportError } from "../log";
-import { lookUpMarketplace, marketplaceConfigured, searchMarketplace, type Listing } from "../marketplaces";
+import { lookUpMarketplace, marketplaceConfigured, searchMarketplace, storeSearchUrl, type Listing } from "../marketplaces";
 import { select, toPick, verifiedDiscount, type Criteria } from "./select";
 import type { MarketplaceQuery, Pick } from "./types";
 
@@ -51,7 +51,18 @@ export async function* runSearch(
     yield { type: "error", code: "price_out_of_range" };
     return;
   }
-  const listings = [await searchMarketplace(query, market, settings)];
+  const listings: Listing[] = [];
+  try {
+    listings.push(await searchMarketplace(query, market, settings));
+  } catch (error) {
+    if (!(error instanceof ServiceError)) throw error;
+    log("warn", "search.handoff", { market, message: error.message });
+    // Only the visitor's own prices: our limits are internal.
+    const { category, minPrice, maxPrice, mustHave, niceToHave } = intent;
+    const url = storeSearchUrl({ keywords: query.keywords, minPrice, maxPrice }, market);
+    yield { type: "handoff", url, category, minPrice, maxPrice, wishes: [...mustHave, ...niceToHave].map(({ label }) => label) };
+    return;
+  }
   // Second pass: same request, discounted products only. Its failure must not cost the first one.
   try {
     listings.push(

@@ -92,6 +92,19 @@ async function takeSlot(market: MarketCode, limits: EngineSettings["limits"]) {
   throw new ServiceError("busy", "Amazon queue is full");
 }
 
+/** The same search on Amazon's own site, with our tag. Prices there are in cents, and either end may be open. */
+export function amazonSearchUrl(
+  { keywords, minPrice, maxPrice }: { keywords: string; minPrice: number | null; maxPrice: number | null },
+  market: MarketCode,
+): string {
+  const url = new URL(`https://${markets[market].amazon.host}/s`);
+  url.searchParams.set("k", keywords);
+  const cents = (amount: number | null) => (amount === null ? "" : Math.round(amount * 100));
+  if (minPrice !== null || maxPrice !== null) url.searchParams.set("rh", `p_36:${cents(minPrice)}-${cents(maxPrice)}`);
+  url.searchParams.set("tag", credentials(market).partnerTag);
+  return url.href;
+}
+
 export async function searchAmazon(
   query: MarketplaceQuery,
   market: MarketCode,

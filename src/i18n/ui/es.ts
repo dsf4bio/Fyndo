@@ -89,6 +89,16 @@ export const es: Ui = {
     nothingTitle: "No hemos encontrado una oferta que recomendarte",
     nothingText: "Prueba a subir el precio máximo, quitar una característica o usar otras palabras.",
   },
+  handoff: {
+    title: "Tu búsqueda está lista",
+    text: (category) => `Abre en Amazon ${category || "los productos"} que encajan con tu petición.`,
+    checks: "Antes de elegir, comprueba",
+    from: (price) => `Precio desde ${price}`,
+    upTo: (price) => `Precio hasta ${price}`,
+    total: "El total con el envío",
+    reviews: "Las reseñas más recientes",
+    cta: "Ver los resultados en Amazon",
+  },
   list: {
     title: "Mi lista",
     lead: "Los productos que has guardado, con los precios actuales en Amazon. La lista se queda en este dispositivo.",
