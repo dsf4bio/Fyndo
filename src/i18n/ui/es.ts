@@ -19,13 +19,17 @@ export const es: Ui = {
     cookie: "Política de cookies",
     terms: "Condiciones de uso",
   },
-  searchBar: { label: "¿Qué estás buscando?", hints: ["Auriculares para correr", "Aspiradora para mascotas", "Portátil para la universidad", "Mochila de trekking ligera"], guide: "Escribe qué quieres y para qué", guideTry: "Toca un ejemplo para probar:", button: "Buscar" },
+  searchBar: { clear: "Borrar el texto", label: "¿Qué estás buscando?", hints: ["Auriculares para correr", "Aspiradora para mascotas", "Portátil para la universidad", "Mochila de trekking ligera"], guide: "Escribe qué quieres y para qué", guideTry: "Toca un ejemplo para probar:", button: "Buscar" },
   hero: {
     title: "Antes de comprar, busca en FYNDO.",
     subtitle: "Tu producto a un gran precio.",
     benefits: ["Precios bajos", "Descuentos verificados", "Ofertas flash", "Búsqueda smart"],
     examplesLabel: "Ejemplos de búsqueda",
     examples: ["Auriculares para viajar en avión", "Zapatos cómodos para caminar", "Monitor para trabajar en casa"],
+  },
+  about: {
+    title: "Qué es FYNDO",
+    text: "FYNDO es un servicio gratuito e independiente que te ayuda a encontrar productos y ofertas en Amazon.it. Escribe qué necesitas y cómo lo usarás: la inteligencia artificial convierte la frase en una búsqueda precisa. No hace falta registrarse.",
   },
   categories: {
     label: "Ofertas por categoría",
@@ -57,6 +61,7 @@ export const es: Ui = {
     updated: "Actualizada el",
     source: "Fuente",
     searchNow: "Busca el producto adecuado para ti",
+    summary: "En breve",
     others: "Más guías",
   },
   filters: {

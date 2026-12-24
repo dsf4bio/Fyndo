@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { container } from "@/components/chrome";
 import { GuideLinks } from "@/components/guide-links";
-import { JsonLd } from "@/components/json-ld";
+import { JsonLd, organization } from "@/components/json-ld";
 import { SearchBar } from "@/components/search-bar";
 import { siteUrl } from "@/config/site";
 import { guidePath, guides } from "@/content/guides";
@@ -31,7 +31,6 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guide/[sl
   const { lang, guide } = await read(params);
   const copy = ui[lang].guides;
   const path = guidePath(lang, guide.slug);
-  const publisher = { "@type": "Organization", name: "FYNDO", url: siteUrl.href };
   return (
     <div className={`${container} pt-6`}>
       <Breadcrumb
@@ -46,12 +45,13 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guide/[sl
           "@type": "Article",
           headline: guide.title,
           description: guide.description,
+          datePublished: guide.published,
           dateModified: guide.updated,
           inLanguage: lang,
           mainEntityOfPage: new URL(path, siteUrl).href,
           image: new URL(`/${lang}/opengraph-image`, siteUrl).href,
-          author: publisher,
-          publisher,
+          author: organization,
+          publisher: organization,
         }}
       />
       <article>
@@ -64,6 +64,10 @@ export default async function GuidePage({ params }: PageProps<"/[lang]/guide/[sl
         </p>
         <div className="prose mt-6">
           <p className="text-lg">{guide.intro}</p>
+          <section>
+            <h2>{copy.summary}</h2>
+            <ul>{guide.summary.map((point) => <li key={point}>{point}</li>)}</ul>
+          </section>
           {guide.sections.map(({ heading, paragraphs, list }) => (
             <section key={heading}>
               <h2>{heading}</h2>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import Form from "next/form";
 import { useEffect, useRef, useState } from "react";
 import { HeroArt } from "@/components/hero-art";
@@ -52,10 +52,10 @@ export function SearchBar({ lang, defaultValue = "", autoFocus = false }: { lang
     };
   }, [guide]);
 
-  const fillWith = (example: string) => {
-    field.current!.value = example;
+  const fillWith = (text: string) => {
+    field.current!.value = text;
     field.current!.focus();
-    setEmpty(false);
+    setEmpty(!text);
     setGuide(false);
   };
 
@@ -76,43 +76,52 @@ export function SearchBar({ lang, defaultValue = "", autoFocus = false }: { lang
         }}
         className="card flex flex-col gap-2 p-2 transition-colors focus-within:border-brand sm:flex-row sm:items-stretch"
       >
-        <label className="group flex min-h-12 flex-1 cursor-text items-center gap-3 px-3 py-2">
-          <Search aria-hidden className="size-6 shrink-0 text-mute" />
-          <span className="sr-only">{searchBar.label}</span>
-          <span className="relative w-full">
-            {/* Not a placeholder: its text could not have a cursor, and would wrap onto a second line. */}
-            {empty && (
-              <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 truncate group-focus-within:hidden text-lg leading-snug text-mute">
-                {hint.slice(0, typed.length)}
-                <span className="ml-0.5 border-l-2 border-brand motion-safe:animate-pulse motion-reduce:hidden" />
-              </span>
-            )}
-            <textarea
-              // A new search from the address bar or an example must replace the text.
-              key={defaultValue}
-              ref={field}
-              name="q"
-              rows={1}
-              required
-              minLength={2}
-              maxLength={MAX_QUERY_LENGTH}
-              defaultValue={defaultValue}
-              autoFocus={autoFocus}
-              enterKeyHint="search"
-              className="field-sizing-content max-h-40 w-full resize-none bg-transparent text-lg leading-snug outline-none placeholder:text-mute"
-              onInput={(event) => {
-                setEmpty(!event.currentTarget.value);
-                setGuide(false);
-              }}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
-                  event.preventDefault();
-                  event.currentTarget.form?.requestSubmit();
-                }
-              }}
-            />
-          </span>
-        </label>
+        {/* The field fills the whole box: a selection may start anywhere in it. */}
+        <div className="group relative flex min-h-12 flex-1 items-center">
+          <Search aria-hidden className="pointer-events-none absolute left-3 size-6 text-mute" />
+          {/* Not a placeholder: its text could not have a cursor, and would wrap onto a second line. */}
+          {empty && (
+            <span aria-hidden className="pointer-events-none absolute inset-x-12 top-3 truncate group-focus-within:hidden text-lg leading-snug text-mute">
+              {hint.slice(0, typed.length)}
+              <span className="ml-0.5 border-l-2 border-brand motion-safe:animate-pulse motion-reduce:hidden" />
+            </span>
+          )}
+          <textarea
+            // A new search from the address bar or an example must replace the text.
+            key={defaultValue}
+            ref={field}
+            name="q"
+            aria-label={searchBar.label}
+            rows={1}
+            required
+            minLength={2}
+            maxLength={MAX_QUERY_LENGTH}
+            defaultValue={defaultValue}
+            autoFocus={autoFocus}
+            enterKeyHint="search"
+            className="field-sizing-content max-h-40 w-full resize-none bg-transparent px-12 py-3 text-lg leading-snug outline-none placeholder:text-mute"
+            onInput={(event) => {
+              setEmpty(!event.currentTarget.value);
+              setGuide(false);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+                event.preventDefault();
+                event.currentTarget.form?.requestSubmit();
+              }
+            }}
+          />
+          {!empty && (
+            <button
+              type="button"
+              aria-label={searchBar.clear}
+              onClick={() => fillWith("")}
+              className="absolute right-0 flex size-11 cursor-pointer items-center justify-center rounded-full text-mute hover:text-brand"
+            >
+              <X aria-hidden className="size-5" />
+            </button>
+          )}
+        </div>
         <button className="button text-lg sm:px-7">{searchBar.button}</button>
       </Form>
       {guide && (

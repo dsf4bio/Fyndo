@@ -9,9 +9,13 @@ export interface Guide {
   slug: string;
   title: string;
   description: string;
+  /** ISO date. */
+  published: string;
   /** ISO date of the last real revision. */
   updated: string;
   intro: string;
+  /** The answer in a few lines, each one explained in a section below. */
+  summary: string[];
   sections: { heading: string; paragraphs: string[]; list?: string[] }[];
   source?: { label: string; url: string };
   /** Search suggested at the end of the guide. */

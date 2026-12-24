@@ -15,7 +15,7 @@ export const es: PagesCopy = {
         <h2>Nosotros buscamos y comparamos</h2>
         <p>Leemos precios, descuentos y características de Amazon. Primero cuenta cuánto se ajusta el producto a tu petición y después su valor: descuento, precio, características, valoraciones y promociones. Las comisiones no influyen en el orden.</p>
         <h2>Tú eliges</h2>
-        <p>Recibes pocos productos, cada uno con el motivo por el que te lo proponemos. La compra se hace en Amazon.</p>
+        <p>Recibes pocos productos, cada uno con el motivo por el que te lo proponemos. La compra se hace en Amazon. Si no hay precios actualizados disponibles, te preparamos la misma búsqueda para abrirla en Amazon.</p>
         <h2>La tienda es Amazon.it</h2>
         <p>Por ahora FYNDO busca en la tienda italiana de Amazon, así que los nombres y las descripciones están en italiano. Comprueba el envío a tu país antes de comprar.</p>
         <h2>Qué significa “Precio inusual”</h2>

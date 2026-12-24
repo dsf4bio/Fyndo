@@ -13,7 +13,7 @@ export const it: PagesCopy = {
         <h2>Noi cerchiamo e confrontiamo</h2>
         <p>Leggiamo prezzi, sconti e caratteristiche da Amazon. Conta prima quanto il prodotto risponde alla tua richiesta, poi la convenienza: sconto, prezzo, caratteristiche, valutazioni e promozioni. Le commissioni non influenzano l&apos;ordine.</p>
         <h2>Tu scegli</h2>
-        <p>Ricevi pochi prodotti, ognuno con il motivo per cui te lo proponiamo. L&apos;acquisto avviene su Amazon.</p>
+        <p>Ricevi pochi prodotti, ognuno con il motivo per cui te lo proponiamo. L&apos;acquisto avviene su Amazon. Se i prezzi aggiornati non sono disponibili, ti prepariamo la stessa ricerca da aprire su Amazon.</p>
         <h2>Che cosa significa “Prezzo insolito”</h2>
         <p>Il prodotto costa molto meno di quelli simili. Può essere un&apos;occasione o un errore. Il venditore può correggere il prezzo o annullare l&apos;ordine.</p>
       </>

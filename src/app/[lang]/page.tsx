@@ -8,7 +8,7 @@ import { Suspense } from "react";
 import { container } from "@/components/chrome";
 import { GuideLinks } from "@/components/guide-links";
 import { HeroArt } from "@/components/hero-art";
-import { JsonLd } from "@/components/json-ld";
+import { JsonLd, organization } from "@/components/json-ld";
 import { OfferTile } from "@/components/product-card";
 import { PriceNote } from "@/components/product-list";
 import { Benefits } from "@/components/benefits";
@@ -18,6 +18,7 @@ import { siteUrl } from "@/config/site";
 import { guidePath, guides } from "@/content/guides";
 import { categories, ui } from "@/i18n";
 import { href, type Lang } from "@/i18n/config";
+import { pages } from "@/i18n/pages";
 import { pageLinks, readLang } from "@/lib/page";
 import { findDeals } from "@/server/engine/search";
 import { marketplaceConfigured } from "@/server/marketplaces";
@@ -37,14 +38,17 @@ const shortcuts: { category: (typeof categories)[number] | null; Icon: LucideIco
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const lang = await readLang(params);
-  const { hero, categories: names } = ui[lang];
+  const { hero, about, categories: names } = ui[lang];
   return (
     <>
       <JsonLd
         data={{
           "@graph": [
-            { "@type": "WebSite", name: "FYNDO", url: new URL(href(lang, "home"), siteUrl).href, inLanguage: lang },
-            { "@type": "Organization", name: "FYNDO", url: siteUrl.href, logo: new URL("/apple-icon", siteUrl).href },
+            {
+              "@type": "WebSite", "@id": new URL("/#website", siteUrl).href, name: "FYNDO", description: about.text,
+              url: new URL(href(lang, "home"), siteUrl).href, inLanguage: lang, publisher: { "@id": organization["@id"] },
+            },
+            organization,
           ],
         }}
       />
@@ -110,6 +114,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <GuideLinks lang={lang} items={guides[lang].slice(0, 4)} />
           </section>
         )}
+
+        <section className="max-w-2xl">
+          <h2 className="text-2xl font-bold tracking-tight">{about.title}</h2>
+          <p className="mt-3 leading-relaxed text-mute">{about.text}</p>
+          <Link href={href(lang, "how")} className="link mt-2 inline-flex items-center gap-1 py-2">
+            {pages[lang].how.title} <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        </section>
       </div>
     </>
   );

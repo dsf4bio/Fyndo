@@ -105,8 +105,9 @@ describe("Amazon adapter", () => {
     expect(calls.filter((call) => call.url.includes("/auth/"))).toHaveLength(2);
   });
 
-  it("does not retry when the account is not eligible", async () => {
+  it("does not retry, or ask again soon, when the account is not eligible", async () => {
     answer(() => Response.json({ type: "AccessDeniedException", reason: "AssociateNotEligible" }, { status: 403 }));
+    await expect(search()).rejects.toMatchObject({ code: "unavailable" });
     await expect(search()).rejects.toMatchObject({ code: "unavailable" });
     expect(searches()).toHaveLength(1);
   });

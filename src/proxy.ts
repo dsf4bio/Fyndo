@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { defaultLang, href, isLang, LANG_COOKIE, langForCountry } from "@/i18n/config";
 
 /** Search engines and link previews read the address they asked for. */
-const BOTS = /bot|crawl|spider|facebookexternalhit|whatsapp|preview/i;
+const BOTS = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview|google-|googleother|lighthouse|(claude|perplexity|chatgpt|mistralai)-user/i;
 
 /** Opens the home page in the visitor's language. Only the home page: a shared link must not change. */
 export function proxy(request: NextRequest) {

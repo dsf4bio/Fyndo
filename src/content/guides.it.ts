@@ -5,8 +5,14 @@ export const guidesIt: Guide[] = [
     slug: "come-riconoscere-uno-sconto-vero",
     title: "Come riconoscere uno sconto vero online",
     description: "Prezzo barrato, prezzo consigliato, regola dei 30 giorni: cosa controllare per capire se uno sconto online è reale prima di comprare.",
-    updated: "2026-12-21",
+    published: "2026-12-21",
+    updated: "2026-12-24",
     intro: "Una percentuale alta dice poco, se non sai da quale prezzo parte. Per valutare uno sconto bastano pochi controlli, e il primo riguarda il prezzo barrato.",
+    summary: [
+      "Guarda da dove viene il prezzo barrato: “prezzo precedente” vale più di “prezzo consigliato”.",
+      "In Italia il prezzo di riferimento è, salvo eccezioni, il più basso dei 30 giorni prima dello sconto.",
+      "Confronta la cifra finale, spedizione compresa, con due o tre prodotti equivalenti.",
+    ],
     sections: [
       {
         heading: "Da dove viene il prezzo barrato",
@@ -57,8 +63,15 @@ export const guidesIt: Guide[] = [
     slug: "come-scegliere-aspirapolvere-senza-fili",
     title: "Come scegliere un aspirapolvere senza fili",
     description: "Potenza, autonomia reale, peso e spazzole: cosa guardare in un aspirapolvere senza fili, anche se hai animali o molti tappeti.",
-    updated: "2026-12-21",
+    published: "2026-12-21",
+    updated: "2026-12-24",
     intro: "Le schede tecniche degli aspirapolvere senza fili mettono in evidenza i numeri più grandi. Quelli che contano nell'uso quotidiano sono spesso più in basso: autonomia alla potenza che userai, peso e tipo di spazzola.",
+    summary: [
+      "Confronta la potenza solo tra modelli che usano la stessa unità di misura.",
+      "Guarda l'autonomia alla potenza che userai: alla massima può ridursi a una decina di minuti.",
+      "Con cani o gatti servono una spazzola antigroviglio e una mini spazzola motorizzata.",
+      "Verifica prezzo e disponibilità di batterie e filtri di ricambio.",
+    ],
     sections: [
       {
         heading: "Potenza: attenzione alle unità di misura",
@@ -101,8 +114,15 @@ export const guidesIt: Guide[] = [
     slug: "come-scegliere-cuffie-cancellazione-rumore",
     title: "Cuffie con cancellazione del rumore: come sceglierle",
     description: "Cosa fa davvero la cancellazione attiva del rumore, quale forma scegliere e quali codec servono con iPhone e Android.",
-    updated: "2026-12-21",
+    published: "2026-12-21",
+    updated: "2026-12-24",
     intro: "La cancellazione attiva del rumore funziona bene in treno e in aereo. In un ufficio pieno di voci delude chi si aspetta il silenzio. Prima di spendere conviene sapere cosa può fare e cosa no.",
+    summary: [
+      "La cancellazione attiva riduce bene i rumori bassi e costanti, meno le voci.",
+      "Con un iPhone non serve pagare di più per LDAC o aptX.",
+      "Per lo sport cerca una certificazione IPX4 o superiore.",
+      "Leggi l'autonomia con la cancellazione accesa.",
+    ],
     sections: [
       {
         heading: "Cosa cancella e cosa no",
@@ -148,8 +168,15 @@ export const guidesIt: Guide[] = [
     slug: "portatile-per-programmare-cosa-serve",
     title: "Portatile per programmare: cosa serve davvero",
     description: "RAM, processore, schermo e tastiera: le caratteristiche che contano in un portatile per programmare e quelle su cui puoi risparmiare.",
-    updated: "2026-12-21",
+    published: "2026-12-21",
+    updated: "2026-12-24",
     intro: "Per programmare non serve il portatile più potente del catalogo. Serve abbastanza memoria, uno schermo su cui leggere codice per ore e una tastiera con cui ti trovi bene. Il resto dipende da cosa sviluppi.",
+    summary: [
+      "16 GB di RAM bastano nella maggior parte dei casi, 32 GB servono con molti container o macchine virtuali.",
+      "Scegli un SSD da almeno 512 GB.",
+      "La scheda grafica dedicata serve per 3D, videogiochi e intelligenza artificiale in locale.",
+      "Per creare app per iPhone serve un Mac.",
+    ],
     sections: [
       {
         heading: "RAM: parti da 16 GB",

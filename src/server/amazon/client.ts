@@ -24,6 +24,9 @@ const RESOURCES = [
 const MAX_ATTEMPTS = 3;
 
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+/** Markets where Amazon refuses our account, until when. Asking for every offer took the home page 5 seconds. */
+const refused = new Map<MarketCode, number>();
+const REFUSAL_MS = 600_000;
 const tokens = new Map<MarketCode, { value: Promise<string>; expiresAt: number }>();
 
 function credentials(market: MarketCode) {
@@ -145,6 +148,9 @@ async function request(
   settings: EngineSettings,
   parameters: object,
 ): Promise<Product[]> {
+  if ((refused.get(market) ?? 0) > Date.now()) {
+    throw new ServiceError("unavailable", `Amazon ${operation} skipped: account not eligible`);
+  }
   const { partnerTag } = credentials(market);
   const { host, language } = markets[market].amazon;
   const body = JSON.stringify({
@@ -186,6 +192,7 @@ async function request(
 
       status = [response.status, payload.reason ?? payload.type].filter(Boolean).join(":");
       if (response.status === 401) tokens.delete(market);
+      if (payload.reason === "AssociateNotEligible") refused.set(market, Date.now() + REFUSAL_MS);
       retryable = response.status === 401 || response.status === 429 || response.status >= 500;
       if (payload.retryAfterSeconds) wait = payload.retryAfterSeconds * 1000;
     } catch (error) {

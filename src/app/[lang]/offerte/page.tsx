@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { connection } from "next/server";
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import { container } from "@/components/chrome";
 import { ProductList } from "@/components/product-list";
 import { defaultMarket } from "@/config/markets";
@@ -9,26 +8,35 @@ import { categories, ui } from "@/i18n";
 import { href, type Lang } from "@/i18n/config";
 import { pageLinks, readLang } from "@/lib/page";
 import { findDeals } from "@/server/engine/search";
-import { marketplaceConfigured } from "@/server/marketplaces";
 import { getSettings } from "@/server/settings";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/offerte">): Promise<Metadata> {
+const readCategory = async (searchParams: PageProps<"/[lang]/offerte">["searchParams"]) => {
+  const { cat } = await searchParams;
+  return categories.find((category) => category === cat) ?? null;
+};
+
+/** Shared by the page and its metadata. */
+const loadDeals = cache(async (category: string | null) => {
+  const settings = await getSettings(defaultMarket);
+  return settings && findDeals(defaultMarket, settings, category);
+});
+
+export async function generateMetadata({ params, searchParams }: PageProps<"/[lang]/offerte">): Promise<Metadata> {
   const lang = await readLang(params);
   const { title, description } = ui[lang].deals;
   return {
     title,
     description,
     alternates: pageLinks(lang, "deals"),
-    // Nothing to index until the catalogue is connected.
-    ...(!marketplaceConfigured(defaultMarket) && { robots: { index: false } }),
+    // An empty page must not enter the search engines.
+    ...(!(await loadDeals(await readCategory(searchParams)))?.picks.length && { robots: { index: false } }),
   };
 }
 
 export default async function DealsPage({ params, searchParams }: PageProps<"/[lang]/offerte">) {
   const lang = await readLang(params);
   const { deals, categories: names } = ui[lang];
-  const { cat } = await searchParams;
-  const active = categories.find((category) => category === cat) ?? null;
+  const active = await readCategory(searchParams);
   return (
     <div className={`${container} pt-10`}>
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{deals.title}</h1>
@@ -54,10 +62,8 @@ export default async function DealsPage({ params, searchParams }: PageProps<"/[l
 }
 
 async function Deals({ lang, category }: { lang: Lang; category: string | null }) {
-  await connection();
   const copy = ui[lang].deals;
-  const settings = await getSettings(defaultMarket);
-  const deals = settings && (await findDeals(defaultMarket, settings, category));
+  const deals = await loadDeals(category);
   if (deals?.picks.length) return <ProductList lang={lang} {...deals} />;
   return (
     <div className="max-w-xl space-y-4 leading-relaxed">

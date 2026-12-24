@@ -59,7 +59,7 @@ Regole:
 - mustHave: requisiti concreti espressi come necessari. niceToHave: preferenze e caratteristiche utili all'uso indicato. Non ripetere tipo di prodotto, marca o prezzo. Giudizi non verificabili come "potente", "bello" o "scontato" non vanno in nessuna lista.
 - terms: scrivi le diciture reali, comprese varianti e unità. Per un minimo numerico elenca anche i valori superiori comuni: "almeno 16 GB" diventa "16 GB", "24 GB", "32 GB", "64 GB".
 - exclude: ciò che l'utente non vuole, con le diciture che ne indicano la presenza.
-- Lingue: keywords, productTerms, accessoryTerms e terms sono sempre in italiano, la lingua del negozio, anche se la richiesta è in un'altra lingua. Aggiungi tra i terms le forme inglesi quando le schede italiane le usano (es. "wireless"). category, label, question e options sono nella lingua dell'interfaccia indicata.
+- Lingue: keywords, productTerms, accessoryTerms e terms sono sempre in italiano, la lingua del negozio, anche se la richiesta è in un'altra lingua: traduci sempre, per esempio "auriculares deportivos" e "sports headphones" diventano "cuffie sportive". Aggiungi tra i terms le forme inglesi quando le schede italiane le usano (es. "wireless"). category, label, question e options sono nella lingua dell'interfaccia indicata.
 Se status non è "ok", compila comunque gli altri campi con valori vuoti e searchIndex "All".`;
 
 const model = "claude-haiku-5-5";
@@ -98,7 +98,7 @@ export async function interpret(query: string, lang: Lang, market: MarketCode, s
         model,
         // Includes the model's own reasoning, which low effort keeps short.
         max_tokens: 4000,
-        system: `${instructions}\nLingua dell'interfaccia: ${languageNames[lang]}.`,
+        system: `${instructions}\nLingua dell'interfaccia: ${languageNames[lang]}. Le keywords restano in italiano.`,
         messages: [{ role: "user", content: query }],
         output_config: { effort: "low", format: zodOutputFormat(schema) },
       });

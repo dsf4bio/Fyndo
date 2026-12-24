@@ -15,7 +15,7 @@ export const en: PagesCopy = {
         <h2>We search and compare</h2>
         <p>We read prices, discounts and features from Amazon. What counts first is how well a product matches your request, then its value: discount, price, features, ratings and promotions. Commissions do not affect the order.</p>
         <h2>You choose</h2>
-        <p>You get a few products, each with the reason we suggest it. You buy on Amazon.</p>
+        <p>You get a few products, each with the reason we suggest it. You buy on Amazon. If up-to-date prices are not available, we prepare the same search for you to open on Amazon.</p>
         <h2>The shop is Amazon.it</h2>
         <p>FYNDO currently searches the Italian Amazon shop, so product names and descriptions are in Italian. Check delivery to your country before you order.</p>
         <h2>What “Unusual price” means</h2>
